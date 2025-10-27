@@ -2,16 +2,18 @@
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Calendar, MapPin, Search } from "lucide-react"
+import { Calendar, MapPin, Search, Play } from "lucide-react"
 
 export function HeroSearch() {
   return (
-    <section className="relative bg-primary text-primary-foreground overflow-hidden">
-      <div className="absolute inset-0 bg-[url('/luxury-car-dashboard.png')] bg-cover bg-center opacity-20" />
-      <div className="relative container mx-auto px-4 py-20 md:py-32">
-        <div className="max-w-3xl mx-auto text-center mb-8">
-          <h1 className="text-4xl md:text-6xl font-bold mb-4 text-balance">Find your perfect ride</h1>
-          <p className="text-lg md:text-xl text-primary-foreground/90">
+    <div className="container mx-auto px-4">
+      <div className="bg-primary text-primary-foreground overflow-hidden rounded-lg">
+        <section className="relative py-12 md:py-16">
+          <div className="absolute inset-0 bg-[url('/luxury-car-dashboard.png')] bg-cover bg-center opacity-20" />
+          <div className="relative">
+        <div className="max-w-3xl mx-auto text-center mb-6">
+          <h1 className="text-3xl md:text-5xl font-bold mb-3 text-balance">Find your perfect ride</h1>
+          <p className="text-base md:text-lg text-primary-foreground/90">
             Rent cars from trusted local hosts, anywhere you go
           </p>
         </div>
@@ -35,8 +37,22 @@ export function HeroSearch() {
               Search
             </Button>
           </div>
+          
+          {/* CTA Button below search form */}
+          <div className="mt-6 text-center">
+            <Button 
+              variant="outline" 
+              size="lg" 
+              className="bg-black text-white border-black hover:bg-gray-800 rounded-lg px-6 py-3"
+            >
+              <Play className="h-5 w-5 mr-2" />
+              Get to know DriveShare
+            </Button>
+          </div>
         </div>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
   )
 }

@@ -1,5 +1,6 @@
 import { Header } from "@/components/header"
 import { HeroSearch } from "@/components/hero-search"
+import { FilterNavigation } from "@/components/filter-navigation"
 import { CarListings } from "@/components/car-listings"
 import { Features } from "@/components/features"
 import { Footer } from "@/components/footer"
@@ -10,6 +11,7 @@ export default function Home() {
       <Header />
       <main>
         <HeroSearch />
+        <FilterNavigation />
         <CarListings />
         <Features />
       </main>
