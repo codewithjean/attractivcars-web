@@ -32,32 +32,34 @@ export function Header() {
 
   return (
     <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 h-14 sm:h-16 flex items-center justify-between">
         {/* Logo Section - Original DriveShare logo */}
-        <Link href="/" className="flex items-center gap-2 font-bold text-xl">
-          <Car className="h-6 w-6 text-primary" />
+        <Link href="/" className="flex items-center gap-1 sm:gap-2 font-bold text-lg sm:text-xl">
+          <Car className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
           <span>DriveShare</span>
         </Link>
         
         {/* Right Section - Buttons and Icons */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-1 sm:gap-2 lg:gap-4">
           {/* Why choose DriveShare button */}
           <Button 
             variant="outline" 
             size="sm" 
-            className="border-gray-300 text-gray-700 hover:bg-gray-50 rounded-md px-4 py-2"
+            className="border-gray-300 text-gray-700 hover:bg-gray-50 rounded-md px-2 sm:px-4 py-1 sm:py-2 text-xs sm:text-sm hidden sm:flex"
           >
-            Pourquoi choisir DriveShare
+            <span className="hidden lg:inline">Pourquoi choisir DriveShare</span>
+            <span className="lg:hidden">Pourquoi</span>
           </Button>
           
           {/* Ask DriveShare button with sparkles icon */}
           <Button 
             variant="outline" 
             size="sm" 
-            className="border-gray-300 text-gray-700 hover:bg-gray-50 rounded-md px-4 py-2"
+            className="border-gray-300 text-gray-700 hover:bg-gray-50 rounded-md px-2 sm:px-4 py-1 sm:py-2 text-xs sm:text-sm"
           >
-            <Sparkles className="h-4 w-4 mr-2" />
-            Demander à DriveShare
+            <Sparkles className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
+            <span className="hidden sm:inline">Demander à DriveShare</span>
+            <span className="sm:hidden">Ask</span>
           </Button>
           
           {/* Combined Menu and User Icons with Dropdown */}
