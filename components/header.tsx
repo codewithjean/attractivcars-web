@@ -58,10 +58,10 @@ export function Header() {
               onClick={toggleMenu}
               variant="ghost" 
               size="sm" 
-              className="text-gray-700 hover:bg-primary hover:text-white transition-colors rounded-md px-3 py-2 flex items-center gap-2"
+              className="text-gray-700 hover:bg-primary hover:text-white transition-colors rounded-md p-0 flex items-center gap-1"
             >
-              <Menu className="h-5 w-5" />
-              <UserCircle className="h-5 w-5" />
+              <Menu className="h-6 w-6" />
+              <UserCircle className="h-6 w-6" />
             </Button>
             
             {/* Dropdown Menu */}
