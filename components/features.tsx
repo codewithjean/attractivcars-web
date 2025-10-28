@@ -3,23 +3,23 @@ import { Shield, Clock, DollarSign, Users } from "lucide-react"
 const features = [
   {
     icon: Shield,
-    title: "Trusted & verified",
-    description: "Every host is verified and every car is insured for your peace of mind",
+    title: "Fiable et vérifié",
+    description: "Chaque hôte est vérifié et chaque voiture est assurée pour votre tranquillité d'esprit",
   },
   {
     icon: Clock,
-    title: "Book instantly",
-    description: "Find and book the perfect car in minutes, with flexible pickup times",
+    title: "Réservation instantanée",
+    description: "Trouvez et réservez la voiture parfaite en quelques minutes, avec des heures de retrait flexibles",
   },
   {
     icon: DollarSign,
-    title: "Best prices",
-    description: "Save up to 35% compared to traditional car rental companies",
+    title: "Meilleurs prix",
+    description: "Économisez jusqu'à 35% par rapport aux entreprises de location de voitures traditionnelles",
   },
   {
     icon: Users,
-    title: "Local hosts",
-    description: "Connect with friendly local hosts who know the area best",
+    title: "Hôtes locaux",
+    description: "Connectez-vous avec des hôtes locaux sympathiques qui connaissent le mieux la région",
   },
 ]
 
@@ -28,9 +28,9 @@ export function Features() {
     <section className="bg-secondary py-12 sm:py-16 md:py-20 lg:py-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         <div className="text-center mb-8 sm:mb-12">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">Why choose DriveShare?</h2>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">Pourquoi choisir DriveShare ?</h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-            The peer-to-peer car sharing marketplace that puts you in control
+            La marketplace de covoiturage peer-to-peer qui vous met aux commandes
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">

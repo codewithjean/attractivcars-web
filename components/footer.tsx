@@ -12,96 +12,96 @@ export function Footer() {
               <span>DriveShare</span>
             </Link>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              The trusted peer-to-peer car sharing marketplace. Rent cars from local hosts or earn money sharing yours.
+              La marketplace de covoiturage peer-to-peer de confiance. Louez des voitures auprès d'hôtes locaux ou gagnez de l'argent en partageant la vôtre.
             </p>
           </div>
           <div>
-            <h4 className="font-semibold mb-3 sm:mb-4 text-sm sm:text-base">Rent a car</h4>
+            <h4 className="font-semibold mb-3 sm:mb-4 text-sm sm:text-base">Louer une voiture</h4>
             <ul className="space-y-1 sm:space-y-2 text-xs sm:text-sm">
               <li>
                 <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Browse cars
+                  Parcourir les voitures
                 </Link>
               </li>
               <li>
                 <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Popular locations
+                  Lieux populaires
                 </Link>
               </li>
               <li>
                 <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                  How it works
+                  Comment ça marche
                 </Link>
               </li>
               <li>
                 <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Insurance & protection
+                  Assurance et protection
                 </Link>
               </li>
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold mb-3 sm:mb-4 text-sm sm:text-base">Become a host</h4>
+            <h4 className="font-semibold mb-3 sm:mb-4 text-sm sm:text-base">Devenir hôte</h4>
             <ul className="space-y-1 sm:space-y-2 text-xs sm:text-sm">
               <li>
                 <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                  List your car
+                  Lister votre voiture
                 </Link>
               </li>
               <li>
                 <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Earnings calculator
+                  Calculateur de revenus
                 </Link>
               </li>
               <li>
                 <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Host resources
+                  Ressources hôte
                 </Link>
               </li>
               <li>
                 <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Host protection
+                  Protection hôte
                 </Link>
               </li>
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold mb-3 sm:mb-4 text-sm sm:text-base">Company</h4>
+            <h4 className="font-semibold mb-3 sm:mb-4 text-sm sm:text-base">Entreprise</h4>
             <ul className="space-y-1 sm:space-y-2 text-xs sm:text-sm">
               <li>
                 <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                  About us
+                  À propos de nous
                 </Link>
               </li>
               <li>
                 <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Trust & safety
+                  Confiance et sécurité
                 </Link>
               </li>
               <li>
                 <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Help center
+                  Centre d'aide
                 </Link>
               </li>
               <li>
                 <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Contact us
+                  Nous contacter
                 </Link>
               </li>
             </ul>
           </div>
         </div>
         <div className="pt-6 sm:pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4 text-xs sm:text-sm text-muted-foreground">
-          <p>© 2025 DriveShare. All rights reserved.</p>
+          <p>© 2025 DriveShare. Tous droits réservés.</p>
           <div className="flex gap-3 sm:gap-6">
             <Link href="#" className="hover:text-foreground transition-colors">
-              Privacy Policy
+              Politique de confidentialité
             </Link>
             <Link href="#" className="hover:text-foreground transition-colors">
-              Terms of Service
+              Conditions d'utilisation
             </Link>
             <Link href="#" className="hover:text-foreground transition-colors">
-              Cookie Policy
+              Politique des cookies
             </Link>
           </div>
         </div>

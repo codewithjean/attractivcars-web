@@ -165,10 +165,10 @@ export function CarListings() {
         <div className="flex items-center justify-between mb-6 sm:mb-8">
           <div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-2">
-              Premium Fleet
+              Flotte Premium
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
-              Our top-rated vehicles for your comfort and style
+              Nos véhicules les mieux notés pour votre confort et votre style
             </p>
           </div>
           <div className="flex gap-2">
@@ -191,10 +191,10 @@ export function CarListings() {
         <div className="flex items-center justify-between mb-6 sm:mb-8">
           <div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-2">
-              Economy Fleet
+              Flotte Économique
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
-              Affordable and reliable options for everyday travel
+              Options abordables et fiables pour les déplacements quotidiens
             </p>
           </div>
           <div className="flex gap-2">

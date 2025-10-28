@@ -12,9 +12,9 @@ export function HeroSearch() {
           <div className="absolute inset-0 bg-[url('/luxury-car-dashboard.png')] bg-cover bg-center opacity-20" />
           <div className="relative">
         <div className="max-w-2xl sm:max-w-3xl mx-auto text-center mb-4 sm:mb-6">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-3 text-balance">Find your perfect ride</h1>
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-3 text-balance">Trouvez votre véhicule parfait</h1>
           <p className="text-sm sm:text-base md:text-lg text-primary-foreground/90">
-            Rent cars from trusted local hosts, anywhere you go
+            Louez des voitures auprès d'hôtes locaux de confiance, où que vous alliez
           </p>
         </div>
 
@@ -23,11 +23,11 @@ export function HeroSearch() {
               {/* Where Section */}
               <div className="p-3 sm:p-2 lg:p-3 sm:col-span-2 lg:col-span-1">
                 <div className="space-y-1.5 sm:space-y-1 lg:space-y-0.5">
-                  <label className="text-xs sm:text-xs lg:text-xs font-semibold text-gray-500 uppercase tracking-wide">Where</label>
+                  <label className="text-xs sm:text-xs lg:text-xs font-semibold text-gray-500 uppercase tracking-wide">Où</label>
                   <div className="relative">
                     <MapPin className="absolute left-3 sm:left-2 lg:left-1.5 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-3 sm:w-3 lg:h-2.5 lg:w-2.5 text-gray-400" />
                     <Input 
-                      placeholder="City, airport, address or hotel" 
+                      placeholder="Ville, aéroport, adresse ou hôtel" 
                       className="pl-10 sm:pl-8 lg:pl-6 h-10 sm:h-8 lg:h-7 text-foreground border-0 focus:ring-0 bg-transparent text-sm sm:text-sm lg:text-xs font-medium" 
                     />
                   </div>
@@ -38,13 +38,13 @@ export function HeroSearch() {
               <div className="p-3 sm:p-2 lg:p-3 relative">
                 <div className="absolute left-0 top-6 bottom-6 sm:top-4 sm:bottom-4 lg:top-4 lg:bottom-4 w-px bg-gray-200 hidden sm:block"></div>
                 <div className="space-y-1.5 sm:space-y-1 lg:space-y-0.5">
-                  <label className="text-xs sm:text-xs lg:text-xs font-semibold text-gray-500 uppercase tracking-wide">From</label>
+                  <label className="text-xs sm:text-xs lg:text-xs font-semibold text-gray-500 uppercase tracking-wide">Du</label>
                   <div className="flex gap-2 sm:gap-1 lg:gap-0.5">
                     <div className="relative flex-1">
                       <Calendar className="absolute left-3 sm:left-2 lg:left-1.5 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-3 sm:w-3 lg:h-2 lg:w-2 text-gray-400" />
                       <Input 
                         type="date" 
-                        placeholder="Add dates" 
+                        placeholder="Ajouter des dates" 
                         className="pl-10 sm:pl-8 lg:pl-5 h-10 sm:h-8 lg:h-7 text-foreground border-0 focus:ring-0 bg-transparent text-sm sm:text-sm lg:text-xs font-medium" 
                       />
                       <ChevronDown className="absolute right-3 sm:right-2 lg:right-1.5 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-3 sm:w-3 lg:h-2 lg:w-2 text-gray-400" />
@@ -53,7 +53,7 @@ export function HeroSearch() {
                       <Clock className="absolute left-3 sm:left-2 lg:left-1.5 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-3 sm:w-3 lg:h-2 lg:w-2 text-gray-400" />
                       <Input 
                         type="time" 
-                        placeholder="Add time" 
+                        placeholder="Ajouter l'heure" 
                         className="pl-10 sm:pl-8 lg:pl-5 h-10 sm:h-8 lg:h-7 text-foreground border-0 focus:ring-0 bg-transparent text-sm sm:text-sm lg:text-xs font-medium" 
                       />
                       <ChevronDown className="absolute right-3 sm:right-2 lg:right-1.5 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-3 sm:w-3 lg:h-2 lg:w-2 text-gray-400" />
@@ -66,13 +66,13 @@ export function HeroSearch() {
               <div className="p-3 sm:p-2 lg:p-3 relative">
                 <div className="absolute left-0 top-6 bottom-6 sm:top-4 sm:bottom-4 lg:top-4 lg:bottom-4 w-px bg-gray-200 hidden sm:block"></div>
                 <div className="space-y-1.5 sm:space-y-1 lg:space-y-0.5">
-                  <label className="text-xs sm:text-xs lg:text-xs font-semibold text-gray-500 uppercase tracking-wide">Until</label>
+                  <label className="text-xs sm:text-xs lg:text-xs font-semibold text-gray-500 uppercase tracking-wide">Au</label>
                   <div className="flex gap-2 sm:gap-1 lg:gap-0.5">
                     <div className="relative flex-1">
                       <Calendar className="absolute left-3 sm:left-2 lg:left-1.5 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-3 sm:w-3 lg:h-2 lg:w-2 text-gray-400" />
                       <Input 
                         type="date" 
-                        placeholder="Add dates" 
+                        placeholder="Ajouter des dates" 
                         className="pl-10 sm:pl-8 lg:pl-5 h-10 sm:h-8 lg:h-7 text-foreground border-0 focus:ring-0 bg-transparent text-sm sm:text-sm lg:text-xs font-medium" 
                       />
                       <ChevronDown className="absolute right-3 sm:right-2 lg:right-1.5 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-3 sm:w-3 lg:h-2 lg:w-2 text-gray-400" />
@@ -81,7 +81,7 @@ export function HeroSearch() {
                       <Clock className="absolute left-3 sm:left-2 lg:left-1.5 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-3 sm:w-3 lg:h-2 lg:w-2 text-gray-400" />
                       <Input 
                         type="time" 
-                        placeholder="Add time" 
+                        placeholder="Ajouter l'heure" 
                         className="pl-10 sm:pl-8 lg:pl-5 h-10 sm:h-8 lg:h-7 text-foreground border-0 focus:ring-0 bg-transparent text-sm sm:text-sm lg:text-xs font-medium" 
                       />
                       <ChevronDown className="absolute right-3 sm:right-2 lg:right-1.5 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-3 sm:w-3 lg:h-2 lg:w-2 text-gray-400" />
@@ -110,7 +110,7 @@ export function HeroSearch() {
              className="bg-black text-white border-black hover:bg-gray-800 rounded-lg px-6 py-3"
            >
              <Play className="h-5 w-5 mr-2" />
-             Get to know DriveShare
+             Découvrez DriveShare
            </Button>
          </div>
           </div>
