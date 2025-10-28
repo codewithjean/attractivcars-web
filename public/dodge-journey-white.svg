@@ -1,0 +1,15 @@
+<svg width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="300" fill="#F3F4F6"/>
+<path d="M100 130 L150 100 L250 100 L300 130 L300 200 L280 230 L120 230 L100 200 Z" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+<path d="M150 100 L160 110 L240 110 L250 100" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1"/>
+<rect x="160" y="110" width="80" height="60" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1"/>
+<circle cx="150" cy="230" r="22" fill="#1F2937" stroke="#111827" stroke-width="2"/>
+<circle cx="250" cy="230" r="22" fill="#1F2937" stroke="#111827" stroke-width="2"/>
+<circle cx="150" cy="230" r="11" fill="#6B7280"/>
+<circle cx="250" cy="230" r="11" fill="#6B7280"/>
+<circle cx="120" cy="150" r="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+<circle cx="280" cy="150" r="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+<rect x="120" y="130" width="160" height="6" fill="#374151"/>
+<text x="200" y="170" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1F2937" text-anchor="middle">Dodge Journey</text>
+<text x="200" y="190" font-family="Arial, sans-serif" font-size="14" fill="#6B7280" text-anchor="middle">White</text>
+</svg>

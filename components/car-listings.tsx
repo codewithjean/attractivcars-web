@@ -5,86 +5,156 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 const featuredCars = [
   {
     id: 1,
-    name: "Tesla Model 3",
-    year: 2024,
-    rating: 4.95,
-    trips: 127,
-    price: 89,
-    image: "/tesla-model-3-exterior.jpg",
-    location: "San Francisco, CA",
+    name: "Buick Encore GX",
+    year: 2021,
+    rating: 4.8,
+    trips: 89,
+    price: 45000,
+    price2Plus: 40000,
+    image: "/buick-encore-gx.svg",
+    location: "Abidjan, Côte d'Ivoire",
+    color: "#DC2626",
+    passengers: 5,
+    transmission: "Automatic",
+    fuel: "Gasoline"
   },
   {
     id: 2,
-    name: "BMW X5",
-    year: 2023,
-    rating: 4.88,
-    trips: 94,
-    price: 125,
-    image: "/bmw-x5-suv.png",
-    location: "Los Angeles, CA",
+    name: "Nissan Kicks S",
+    year: 2020,
+    rating: 4.7,
+    trips: 156,
+    price: 38000,
+    price2Plus: 34000,
+    image: "/nissan-kicks.svg",
+    location: "Abidjan, Côte d'Ivoire",
+    color: "#1F2937",
+    passengers: 5,
+    transmission: "CVT",
+    fuel: "Gasoline"
   },
   {
     id: 3,
-    name: "Mercedes-Benz C-Class",
-    year: 2024,
-    rating: 4.92,
-    trips: 156,
-    price: 95,
-    image: "/mercedes-c-class-sedan.jpg",
-    location: "Miami, FL",
+    name: "Chevrolet Trax LT",
+    year: 2020,
+    rating: 4.6,
+    trips: 134,
+    price: 42000,
+    price2Plus: 38000,
+    image: "/chevrolet-trax-red.svg",
+    location: "Abidjan, Côte d'Ivoire",
+    color: "#DC2626",
+    passengers: 5,
+    transmission: "Automatic",
+    fuel: "Gasoline"
   },
   {
     id: 4,
-    name: "Porsche 911",
-    year: 2023,
-    rating: 5.0,
-    trips: 43,
-    price: 299,
-    image: "/classic-porsche-911.png",
-    location: "Austin, TX",
+    name: "Chevrolet Trax LT",
+    year: 2020,
+    rating: 4.6,
+    trips: 98,
+    price: 42000,
+    price2Plus: 38000,
+    image: "/chevrolet-trax-blue.svg",
+    location: "Abidjan, Côte d'Ivoire",
+    color: "#2563EB",
+    passengers: 5,
+    transmission: "Automatic",
+    fuel: "Gasoline"
   },
 ]
 
 const affordableCars = [
   {
     id: 5,
-    name: "Honda Civic",
-    year: 2023,
-    rating: 4.85,
+    name: "Dodge Journey",
+    year: 2019,
+    rating: 4.5,
     trips: 203,
-    price: 45,
-    image: "/honda-civic-sedan.png",
-    location: "Seattle, WA",
+    price: 35000,
+    price2Plus: 32000,
+    image: "/dodge-journey-white.svg",
+    location: "Abidjan, Côte d'Ivoire",
+    color: "#F9FAFB",
+    passengers: 7,
+    transmission: "Automatic",
+    fuel: "Gasoline"
   },
   {
     id: 6,
-    name: "Toyota Camry",
-    year: 2024,
-    rating: 4.9,
+    name: "Dodge Journey",
+    year: 2018,
+    rating: 4.4,
     trips: 178,
-    price: 52,
-    image: "/toyota-camry-sedan.png",
-    location: "Denver, CO",
+    price: 32000,
+    price2Plus: 29000,
+    image: "/dodge-journey-black.svg",
+    location: "Abidjan, Côte d'Ivoire",
+    color: "#1F2937",
+    passengers: 7,
+    transmission: "Automatic",
+    fuel: "Gasoline"
   },
   {
     id: 7,
-    name: "Mazda CX-5",
-    year: 2023,
-    rating: 4.87,
+    name: "Hyundai Kona",
+    year: 2019,
+    rating: 4.7,
     trips: 145,
-    price: 68,
-    image: "/mazda-cx5-suv.jpg",
-    location: "Portland, OR",
+    price: 40000,
+    price2Plus: 36000,
+    image: "/hyundai-kona.svg",
+    location: "Abidjan, Côte d'Ivoire",
+    color: "#EA580C",
+    passengers: 5,
+    transmission: "Automatic",
+    fuel: "Gasoline"
   },
   {
     id: 8,
-    name: "Hyundai Elantra",
-    year: 2024,
-    rating: 4.82,
+    name: "Hyundai GT",
+    year: 2019,
+    rating: 4.6,
     trips: 167,
-    price: 42,
-    image: "/hyundai-elantra-sedan.jpg",
-    location: "Phoenix, AZ",
+    price: 38000,
+    price2Plus: 34000,
+    image: "/hyundai-gt.svg",
+    location: "Abidjan, Côte d'Ivoire",
+    color: "#EC4899",
+    passengers: 5,
+    transmission: "Automatic",
+    fuel: "Gasoline"
+  },
+  {
+    id: 9,
+    name: "Chevrolet Malibu",
+    year: 2020,
+    rating: 4.8,
+    trips: 189,
+    price: 45000,
+    price2Plus: 40000,
+    image: "/chevrolet-malibu.svg",
+    location: "Abidjan, Côte d'Ivoire",
+    color: "#1F2937",
+    passengers: 5,
+    transmission: "Automatic",
+    fuel: "Gasoline"
+  },
+  {
+    id: 10,
+    name: "Nissan Versa",
+    year: 2020,
+    rating: 4.5,
+    trips: 156,
+    price: 30000,
+    price2Plus: 27000,
+    image: "/nissan-versa.svg",
+    location: "Abidjan, Côte d'Ivoire",
+    color: "#F9FAFB",
+    passengers: 5,
+    transmission: "CVT",
+    fuel: "Gasoline"
   },
 ]
 
@@ -92,18 +162,25 @@ export function CarListings() {
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-8 sm:py-12 space-y-12 sm:space-y-16">
       <section>
-        <div className="flex items-center justify-between mb-4 sm:mb-6">
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold">Premium rentals near you</h2>
-          <div className="flex gap-1 sm:gap-2">
-            <Button variant="outline" size="icon" className="h-8 w-8 sm:h-10 sm:w-10">
-              <ChevronLeft className="h-3 w-3 sm:h-4 sm:w-4" />
+        <div className="flex items-center justify-between mb-6 sm:mb-8">
+          <div>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-2">
+              Premium Fleet
+            </h2>
+            <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
+              Our top-rated vehicles for your comfort and style
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <Button variant="outline" size="icon" className="h-10 w-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800">
+              <ChevronLeft className="h-4 w-4" />
             </Button>
-            <Button variant="outline" size="icon" className="h-8 w-8 sm:h-10 sm:w-10">
-              <ChevronRight className="h-3 w-3 sm:h-4 sm:w-4" />
+            <Button variant="outline" size="icon" className="h-10 w-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800">
+              <ChevronRight className="h-4 w-4" />
             </Button>
           </div>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           {featuredCars.map((car) => (
             <CarCard key={car.id} {...car} />
           ))}
@@ -111,18 +188,25 @@ export function CarListings() {
       </section>
 
       <section>
-        <div className="flex items-center justify-between mb-4 sm:mb-6">
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold">Affordable everyday cars</h2>
-          <div className="flex gap-1 sm:gap-2">
-            <Button variant="outline" size="icon" className="h-8 w-8 sm:h-10 sm:w-10">
-              <ChevronLeft className="h-3 w-3 sm:h-4 sm:w-4" />
+        <div className="flex items-center justify-between mb-6 sm:mb-8">
+          <div>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-2">
+              Economy Fleet
+            </h2>
+            <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
+              Affordable and reliable options for everyday travel
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <Button variant="outline" size="icon" className="h-10 w-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800">
+              <ChevronLeft className="h-4 w-4" />
             </Button>
-            <Button variant="outline" size="icon" className="h-8 w-8 sm:h-10 sm:w-10">
-              <ChevronRight className="h-3 w-3 sm:h-4 sm:w-4" />
+            <Button variant="outline" size="icon" className="h-10 w-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800">
+              <ChevronRight className="h-4 w-4" />
             </Button>
           </div>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
           {affordableCars.map((car) => (
             <CarCard key={car.id} {...car} />
           ))}

@@ -1,0 +1,15 @@
+<svg width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="300" fill="#F3F4F6"/>
+<path d="M100 140 L150 110 L250 110 L300 140 L300 190 L280 210 L120 210 L100 190 Z" fill="#EA580C" stroke="#C2410C" stroke-width="2"/>
+<path d="M150 110 L160 120 L240 120 L250 110" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1"/>
+<rect x="160" y="120" width="80" height="50" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1"/>
+<circle cx="150" cy="210" r="18" fill="#1F2937" stroke="#111827" stroke-width="2"/>
+<circle cx="250" cy="210" r="18" fill="#1F2937" stroke="#111827" stroke-width="2"/>
+<circle cx="150" cy="210" r="9" fill="#6B7280"/>
+<circle cx="250" cy="210" r="9" fill="#6B7280"/>
+<circle cx="120" cy="150" r="7" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+<circle cx="280" cy="150" r="7" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+<rect x="120" y="140" width="160" height="5" fill="#374151"/>
+<text x="200" y="170" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1F2937" text-anchor="middle">Hyundai Kona</text>
+<text x="200" y="190" font-family="Arial, sans-serif" font-size="14" fill="#EA580C" text-anchor="middle">Orange</text>
+</svg>
