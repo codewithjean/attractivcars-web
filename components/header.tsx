@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { Car, Menu, User, Sparkles, ChevronDown } from "lucide-react"
+import { Car, Menu, User, Sparkles, Handshake, UserCircle } from "lucide-react"
 import { useState, useEffect, useRef } from "react"
 
 export function Header() {
@@ -41,38 +41,27 @@ export function Header() {
         
         {/* Right Section - Buttons and Icons */}
         <div className="flex items-center gap-1 sm:gap-2 lg:gap-4">
-          {/* Why choose DriveShare button */}
+          {/* En vente button with handshake icon */}
           <Button 
             variant="outline" 
             size="sm" 
-            className="border-gray-300 text-gray-700 hover:bg-gray-50 rounded-md px-2 sm:px-4 py-1 sm:py-2 text-xs sm:text-sm hidden sm:flex"
+            className="border-gray-300 text-gray-700 hover:bg-primary hover:text-white hover:border-primary transition-all duration-200 rounded-md px-2 sm:px-4 py-1 sm:py-2 text-xs sm:text-sm shadow-sm hover:shadow-md"
           >
-            <span className="hidden lg:inline">Pourquoi choisir DriveShare</span>
-            <span className="lg:hidden">Pourquoi</span>
-          </Button>
-          
-          {/* Ask DriveShare button with sparkles icon */}
-          <Button 
-            variant="outline" 
-            size="sm" 
-            className="border-gray-300 text-gray-700 hover:bg-gray-50 rounded-md px-2 sm:px-4 py-1 sm:py-2 text-xs sm:text-sm"
-          >
-            <Sparkles className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
-            <span className="hidden sm:inline">Demander à DriveShare</span>
-            <span className="sm:hidden">Ask</span>
+            <Handshake className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
+            <span className="hidden sm:inline">En vente</span>
+            <span className="sm:hidden">Vente</span>
           </Button>
           
           {/* Combined Menu and User Icons with Dropdown */}
           <div className="relative" ref={menuRef}>
             <Button 
               onClick={toggleMenu}
-              variant="outline" 
+              variant="ghost" 
               size="sm" 
-              className="border-gray-300 text-gray-700 hover:bg-primary hover:text-white hover:border-primary transition-colors rounded-md px-3 py-2 flex items-center gap-2"
+              className="text-gray-700 hover:bg-primary hover:text-white transition-colors rounded-md px-3 py-2 flex items-center gap-2"
             >
-              <Menu className="h-4 w-4" />
-              <User className="h-4 w-4" />
-              <ChevronDown className="h-3 w-3" />
+              <Menu className="h-5 w-5" />
+              <UserCircle className="h-5 w-5" />
             </Button>
             
             {/* Dropdown Menu */}
