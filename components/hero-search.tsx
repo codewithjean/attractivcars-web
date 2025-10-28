@@ -18,55 +18,85 @@ export function HeroSearch() {
           </p>
         </div>
 
-         <div className="max-w-5xl mx-auto bg-background rounded-lg shadow-2xl p-4 sm:p-6">
-           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_auto] gap-4 divide-x-0 lg:divide-x divide-gray-200">
+         <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden">
+           <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr_1fr_auto]">
              {/* Where Section */}
-             <div className="space-y-2 sm:col-span-2 lg:col-span-1">
-               <label className="text-sm font-medium text-muted-foreground">Where</label>
-               <div className="relative">
-                 <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                 <Input placeholder="City, airport, address or hotel" className="pl-10 h-12 text-foreground" />
+             <div className="p-2 lg:p-3">
+               <div className="space-y-1">
+                 <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Where</label>
+                 <div className="relative">
+                   <MapPin className="absolute left-2 top-1/2 -translate-y-1/2 h-3 w-3 text-gray-400" />
+                   <Input 
+                     placeholder="City, airport, address or hotel" 
+                     className="pl-7 h-9 text-foreground border-0 focus:ring-0 bg-transparent text-xs font-medium" 
+                   />
+                 </div>
                </div>
              </div>
              
              {/* From Section */}
-             <div className="space-y-2">
-               <label className="text-sm font-medium text-muted-foreground">From</label>
-               <div className="flex gap-2">
-                 <div className="relative flex-1">
-                   <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                   <Input type="date" placeholder="Add dates" className="pl-10 h-12 text-foreground" />
-                   <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                 </div>
-                 <div className="relative flex-1">
-                   <Clock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                   <Input type="time" placeholder="Add time" className="pl-10 h-12 text-foreground" />
-                   <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+             <div className="p-2 lg:p-3 relative">
+               <div className="absolute left-0 top-2 bottom-2 w-px bg-gray-200 hidden lg:block"></div>
+               <div className="space-y-1">
+                 <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide">From</label>
+                 <div className="flex gap-1">
+                   <div className="relative flex-1">
+                     <Calendar className="absolute left-1.5 top-1/2 -translate-y-1/2 h-2.5 w-2.5 text-gray-400" />
+                     <Input 
+                       type="date" 
+                       placeholder="Add dates" 
+                       className="pl-6 h-9 text-foreground border-0 focus:ring-0 bg-transparent text-xs font-medium" 
+                     />
+                     <ChevronDown className="absolute right-1.5 top-1/2 -translate-y-1/2 h-2.5 w-2.5 text-gray-400" />
+                   </div>
+                   <div className="relative flex-1">
+                     <Clock className="absolute left-1.5 top-1/2 -translate-y-1/2 h-2.5 w-2.5 text-gray-400" />
+                     <Input 
+                       type="time" 
+                       placeholder="Add time" 
+                       className="pl-6 h-9 text-foreground border-0 focus:ring-0 bg-transparent text-xs font-medium" 
+                     />
+                     <ChevronDown className="absolute right-1.5 top-1/2 -translate-y-1/2 h-2.5 w-2.5 text-gray-400" />
+                   </div>
                  </div>
                </div>
              </div>
              
              {/* Until Section */}
-             <div className="space-y-2">
-               <label className="text-sm font-medium text-muted-foreground">Until</label>
-               <div className="flex gap-2">
-                 <div className="relative flex-1">
-                   <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                   <Input type="date" placeholder="Add dates" className="pl-10 h-12 text-foreground" />
-                   <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                 </div>
-                 <div className="relative flex-1">
-                   <Clock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                   <Input type="time" placeholder="Add time" className="pl-10 h-12 text-foreground" />
-                   <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+             <div className="p-2 lg:p-3 relative">
+               <div className="absolute left-0 top-2 bottom-2 w-px bg-gray-200 hidden lg:block"></div>
+               <div className="space-y-1">
+                 <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Until</label>
+                 <div className="flex gap-1">
+                   <div className="relative flex-1">
+                     <Calendar className="absolute left-1.5 top-1/2 -translate-y-1/2 h-2.5 w-2.5 text-gray-400" />
+                     <Input 
+                       type="date" 
+                       placeholder="Add dates" 
+                       className="pl-6 h-9 text-foreground border-0 focus:ring-0 bg-transparent text-xs font-medium" 
+                     />
+                     <ChevronDown className="absolute right-1.5 top-1/2 -translate-y-1/2 h-2.5 w-2.5 text-gray-400" />
+                   </div>
+                   <div className="relative flex-1">
+                     <Clock className="absolute left-1.5 top-1/2 -translate-y-1/2 h-2.5 w-2.5 text-gray-400" />
+                     <Input 
+                       type="time" 
+                       placeholder="Add time" 
+                       className="pl-6 h-9 text-foreground border-0 focus:ring-0 bg-transparent text-xs font-medium" 
+                     />
+                     <ChevronDown className="absolute right-1.5 top-1/2 -translate-y-1/2 h-2.5 w-2.5 text-gray-400" />
+                   </div>
                  </div>
                </div>
              </div>
              
              {/* Search Button */}
-             <div className="flex items-end sm:col-span-2 lg:col-span-1">
-               <Button size="lg" className="h-12 px-6 bg-primary hover:bg-primary/90 w-full sm:w-auto">
-                 <Search className="h-5 w-5" />
+             <div className="p-2 lg:p-3 flex items-end">
+               <Button 
+                 size="lg" 
+                 className="h-9 px-4 bg-primary hover:bg-primary/90 w-full lg:w-auto rounded-lg text-xs"
+               >
+                 <Search className="h-3 w-3" />
                </Button>
              </div>
            </div>
