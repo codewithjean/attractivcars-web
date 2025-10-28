@@ -39,7 +39,7 @@ export function CarCard({
       {/* Image container with modern styling */}
       <div className="relative aspect-[4/3] overflow-hidden rounded-t-2xl">
         <Image
-          src={image || "/placeholder.svg"}
+          src={image || "/placeholder.jpg"}
           alt={`${name} ${year}`}
           fill
           className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
