@@ -66,7 +66,7 @@ export function FilterNavigation() {
       
       {/* Sticky Filter Navigation */}
       {isSticky && (
-        <div className="fixed top-[134px] sm:top-[164px] z-30 left-0 right-0 bg-white shadow-md animate-in slide-in-from-top duration-300">
+        <div className="fixed top-[72px] sm:top-[88px] z-30 left-0 right-0 bg-white shadow-md animate-in slide-in-from-top duration-300">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
             <div className="flex items-center justify-center py-3 sm:py-3.5">
               <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-center">

@@ -31,7 +31,7 @@ export function Header() {
   }, [isMenuOpen])
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bg-white/90 dark:bg-gray-900/90 shadow-sm">
+    <header className="backdrop-blur-md bg-white/90 dark:bg-gray-900/90 shadow-sm">
       {/* Subtle gradient overlay matching car cards */}
       <div className="absolute inset-0 bg-gradient-to-r from-blue-50/30 via-transparent to-purple-50/30 dark:from-blue-900/10 dark:via-transparent dark:to-purple-900/10 opacity-50" />
       
