@@ -28,7 +28,7 @@ export function HeroSearch() {
 
   return (
     <>
-      <div ref={heroRef} data-hero-section className="w-full">
+      <div ref={heroRef} data-hero-section className="w-full mt-6 sm:mt-8">
         {/* Container aligned with main body content */}
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
           <div className="bg-primary text-primary-foreground overflow-hidden rounded-2xl">
