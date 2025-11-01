@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"
-import { X } from "lucide-react"
+import { X, Heart, Share2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { GalleryModal } from "@/components/gallery-modal"
 
@@ -11,15 +11,22 @@ interface GalleryFrameModalProps {
   images: string[]
   isOpen: boolean
   onClose: () => void
+  carName?: string
+  carYear?: number
+  carRating?: number
 }
 
 export function GalleryFrameModal({
   images,
   isOpen,
   onClose,
+  carName = "",
+  carYear,
+  carRating,
 }: GalleryFrameModalProps) {
   const [galleryModalOpen, setGalleryModalOpen] = useState(false)
   const [galleryIndex, setGalleryIndex] = useState(0)
+  const [isFavorite, setIsFavorite] = useState(false)
 
   const openGallery = (index: number) => {
     setGalleryIndex(index)
@@ -81,20 +88,73 @@ export function GalleryFrameModal({
                 className="relative w-full h-full max-w-6xl max-h-[98vh] sm:max-h-[95vh] bg-white rounded-lg sm:rounded-xl md:rounded-2xl shadow-2xl overflow-hidden flex flex-col pointer-events-auto"
                 onClick={(e) => e.stopPropagation()}
               >
-                {/* Header with Close Button */}
+                {/* Header with Car Info and Icons */}
                 <div className="relative flex items-center justify-between px-3 sm:px-4 md:px-6 py-3 sm:py-4 border-b border-gray-200 bg-white flex-shrink-0">
-                  <h2 className="text-base sm:text-lg font-semibold text-gray-900">
-                    Toutes les photos ({images.length})
-                  </h2>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="rounded-full hover:bg-gray-100 text-gray-600 h-8 w-8 sm:h-9 sm:w-9 md:h-10 md:w-10 transition-all"
-                    onClick={onClose}
-                    aria-label="Close gallery"
-                  >
-                    <X className="h-5 w-5" />
-                  </Button>
+                  {/* Left spacer */}
+                  <div className="w-20 sm:w-24" />
+                  
+                  {/* Center - Car Make, Model, Year and Stars */}
+                  <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2">
+                    {carName && (
+                      <div className="flex items-center gap-1.5 sm:gap-2">
+                        <span className="text-sm sm:text-base font-semibold text-gray-900">
+                          {carName} {carYear || ""}
+                        </span>
+                        {carRating !== undefined && (
+                          <>
+                            <span className="text-gray-400">•</span>
+                            <div className="flex items-center gap-0.5">
+                              <span className="text-sm sm:text-base font-semibold text-purple-600">
+                                {carRating}
+                              </span>
+                              <span className="text-purple-600">⭐</span>
+                            </div>
+                          </>
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Right - Icons: Watch, Download, Close */}
+                  <div className="flex items-center gap-1 sm:gap-2">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="rounded-full hover:bg-gray-100 text-gray-600 h-8 w-8 sm:h-9 sm:w-9 md:h-10 md:w-10 transition-all"
+                      onClick={() => setIsFavorite(!isFavorite)}
+                      aria-label="Add to favorites"
+                    >
+                      <Heart
+                        className={`h-5 w-5 ${isFavorite ? "fill-red-500 text-red-500" : ""}`}
+                      />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="rounded-full hover:bg-gray-100 text-gray-600 h-8 w-8 sm:h-9 sm:w-9 md:h-10 md:w-10 transition-all"
+                      onClick={() => {
+                        // Download/share functionality can be implemented here
+                        if (navigator.share) {
+                          navigator.share({
+                            title: `${carName} ${carYear || ""}`,
+                            text: `Check out this ${carName} ${carYear || ""}`,
+                          }).catch(() => {})
+                        }
+                      }}
+                      aria-label="Share"
+                    >
+                      <Share2 className="h-5 w-5" />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="rounded-full hover:bg-gray-100 text-gray-600 h-8 w-8 sm:h-9 sm:w-9 md:h-10 md:w-10 transition-all"
+                      onClick={onClose}
+                      aria-label="Close gallery"
+                    >
+                      <X className="h-5 w-5" />
+                    </Button>
+                  </div>
                 </div>
 
                 {/* Scrollable Image Grid */}

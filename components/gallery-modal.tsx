@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"
-import { ChevronLeft, ChevronRight, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, X, Heart, Share2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 interface GalleryModalProps {
@@ -21,6 +21,7 @@ export function GalleryModal({
 }: GalleryModalProps) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex)
   const [preloadedImages, setPreloadedImages] = useState<Set<number>>(new Set())
+  const [isFavorite, setIsFavorite] = useState(false)
 
   // Update current index when initialIndex or isOpen changes
   useEffect(() => {
@@ -156,9 +157,12 @@ export function GalleryModal({
               className="relative w-full h-full max-w-7xl max-h-[98vh] sm:max-h-[95vh] bg-white rounded-lg sm:rounded-xl md:rounded-2xl shadow-2xl overflow-hidden flex flex-col pointer-events-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Header with Close Button and Counter - Mobile First */}
+              {/* Header with Counter and Icons - Mobile First */}
               <div className="relative flex items-center justify-between px-3 sm:px-4 md:px-6 py-3 sm:py-4 border-b border-gray-200 bg-white">
-                {/* Image Counter - Mobile First */}
+                {/* Left spacer */}
+                <div className="w-20 sm:w-24" />
+
+                {/* Center - Image Counter */}
                 <div className="absolute left-1/2 -translate-x-1/2">
                   <div className="rounded-full bg-gray-100 px-3 py-1 sm:px-4 sm:py-1.5">
                     <span className="text-gray-700 text-xs sm:text-sm font-medium">
@@ -167,16 +171,46 @@ export function GalleryModal({
                   </div>
                 </div>
 
-                {/* Close button - Mobile First */}
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="ml-auto rounded-full hover:bg-gray-100 text-gray-600 h-8 w-8 sm:h-9 sm:w-9 md:h-10 md:w-10 transition-all"
-                  onClick={onClose}
-                  aria-label="Close gallery"
-                >
-                  <X className="h-5 w-5" />
-                </Button>
+                {/* Right - Icons: Watch, Download, Close */}
+                <div className="flex items-center gap-1 sm:gap-2">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="rounded-full hover:bg-gray-100 text-gray-600 h-8 w-8 sm:h-9 sm:w-9 md:h-10 md:w-10 transition-all"
+                    onClick={() => setIsFavorite(!isFavorite)}
+                    aria-label="Add to favorites"
+                  >
+                    <Heart
+                      className={`h-5 w-5 ${isFavorite ? "fill-red-500 text-red-500" : ""}`}
+                    />
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="rounded-full hover:bg-gray-100 text-gray-600 h-8 w-8 sm:h-9 sm:w-9 md:h-10 md:w-10 transition-all"
+                    onClick={() => {
+                      // Download/share functionality can be implemented here
+                      if (navigator.share) {
+                        navigator.share({
+                          title: `Image ${currentIndex + 1} of ${images.length}`,
+                          url: images[currentIndex],
+                        }).catch(() => {})
+                      }
+                    }}
+                    aria-label="Share"
+                  >
+                    <Share2 className="h-5 w-5" />
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="rounded-full hover:bg-gray-100 text-gray-600 h-8 w-8 sm:h-9 sm:w-9 md:h-10 md:w-10 transition-all"
+                    onClick={onClose}
+                    aria-label="Close gallery"
+                  >
+                    <X className="h-5 w-5" />
+                  </Button>
+                </div>
               </div>
 
               {/* Main Image Container */}

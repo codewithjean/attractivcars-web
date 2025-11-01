@@ -224,7 +224,7 @@ export function CarDetails({ carId }: CarDetailsProps) {
           <div 
             className="relative rounded-xl lg:rounded-tl-xl lg:rounded-bl-xl lg:rounded-tr-none lg:rounded-br-none overflow-hidden bg-gray-100 cursor-pointer hover:opacity-95 transition-opacity group" 
             style={{
-              aspectRatio: '16/10'
+              aspectRatio: '16/10.15'
             }}
             onClick={openGalleryFrame}
             onKeyDown={(e) => {
@@ -763,6 +763,9 @@ export function CarDetails({ carId }: CarDetailsProps) {
         images={car.images}
         isOpen={isGalleryFrameOpen}
         onClose={() => setIsGalleryFrameOpen(false)}
+        carName={car.name}
+        carYear={car.year}
+        carRating={car.rating}
       />
 
       {/* Full-Screen Gallery Modal - Opens from frame */}
