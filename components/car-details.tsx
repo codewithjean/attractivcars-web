@@ -1,15 +1,11 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-} from "@/components/ui/dialog"
+import { GalleryModal } from "@/components/gallery-modal"
 import {
   Star,
   Heart,
@@ -186,23 +182,6 @@ export function CarDetails({ carId }: CarDetailsProps) {
     setIsGalleryOpen(true)
   }
 
-  // Navigate gallery with keyboard
-  useEffect(() => {
-    if (!isGalleryOpen) return
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowLeft') {
-        setGalleryIndex((prev) => (prev > 0 ? prev - 1 : car.images.length - 1))
-      } else if (e.key === 'ArrowRight') {
-        setGalleryIndex((prev) => (prev < car.images.length - 1 ? prev + 1 : 0))
-      } else if (e.key === 'Escape') {
-        setIsGalleryOpen(false)
-      }
-    }
-
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isGalleryOpen, car.images.length])
 
   return (
     <div className="min-h-screen bg-white">
@@ -230,16 +209,25 @@ export function CarDetails({ carId }: CarDetailsProps) {
         </div>
       </div>
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
-        {/* Image Gallery */}
-        <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-2 mb-8 mt-6 items-start">
+      <div className="container mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-12">
+        {/* Image Gallery - Mobile First */}
+        <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-2 mb-6 sm:mb-8 mt-4 sm:mt-6 items-start">
           {/* Main Image - Height matches combined height of 2 thumbnails + gap */}
           <div 
-            className="relative rounded-tl-xl rounded-bl-xl overflow-hidden bg-gray-100 cursor-pointer hover:opacity-95 transition-opacity" 
+            className="relative rounded-xl lg:rounded-tl-xl lg:rounded-bl-xl lg:rounded-tr-none lg:rounded-br-none overflow-hidden bg-gray-100 cursor-pointer hover:opacity-95 transition-opacity" 
             style={{
-              aspectRatio: '16/10.13'
+              aspectRatio: '16/10'
             }}
             onClick={() => openGallery(selectedImage)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                openGallery(selectedImage)
+              }
+            }}
+            tabIndex={0}
+            role="button"
+            aria-label="View image in gallery"
           >
             <Image
               src={car.images[selectedImage] || car.image}
@@ -250,8 +238,8 @@ export function CarDetails({ carId }: CarDetailsProps) {
             />
           </div>
 
-          {/* Thumbnail Gallery */}
-          <div className="flex flex-col gap-2">
+          {/* Thumbnail Gallery - Hidden on mobile, shown on lg+ */}
+          <div className="hidden lg:flex flex-col gap-2">
             {/* Upper right thumbnail */}
             <div
               className="relative aspect-[16/10] rounded-tr-xl overflow-hidden bg-gray-100 cursor-pointer hover:opacity-90 transition-opacity group"
@@ -259,6 +247,16 @@ export function CarDetails({ carId }: CarDetailsProps) {
                 setSelectedImage(0)
                 openGallery(0)
               }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  setSelectedImage(0)
+                  openGallery(0)
+                }
+              }}
+              tabIndex={0}
+              role="button"
+              aria-label="View image in gallery"
             >
               <Image
                 src={displayedImages[0] || car.image}
@@ -286,6 +284,15 @@ export function CarDetails({ carId }: CarDetailsProps) {
             <div 
               className="relative aspect-[16/10] rounded-br-xl overflow-hidden bg-gray-100 cursor-pointer hover:opacity-90 transition-opacity group"
               onClick={() => openGallery(2)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  openGallery(2)
+                }
+              }}
+              tabIndex={0}
+              role="button"
+              aria-label="View all images in gallery"
             >
               <Image
                 src={displayedImages[2] || car.images[2] || car.image}
@@ -303,41 +310,41 @@ export function CarDetails({ carId }: CarDetailsProps) {
           </div>
         </div>
 
-        {/* Main Content - Two Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-8 mb-12">
+        {/* Main Content - Two Column Layout - Mobile First */}
+        <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-6 sm:gap-8 mb-8 sm:mb-12">
           {/* Left Column - Car Details */}
-          <div className="space-y-8">
+          <div className="space-y-6 sm:space-y-8">
             {/* Car Title & Basic Info */}
             <div>
-              <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-1">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-1">
                 {car.name} {car.year}
               </h1>
-              <p className="text-lg text-gray-600 mb-4">{car.trim}</p>
-              <div className="flex items-center gap-2 mb-6">
+              <p className="text-base sm:text-lg text-gray-600 mb-3 sm:mb-4">{car.trim}</p>
+              <div className="flex items-center gap-2 mb-4 sm:mb-6">
                 <div className="flex items-center gap-1">
-                  <Star className="h-5 w-5 fill-yellow-400 text-yellow-400" />
-                  <span className="font-semibold text-gray-900">{car.rating}</span>
+                  <Star className="h-4 w-4 sm:h-5 sm:w-5 fill-yellow-400 text-yellow-400" />
+                  <span className="text-sm sm:text-base font-semibold text-gray-900">{car.rating}</span>
                 </div>
-                <span className="text-gray-600">({car.trips} voyage{car.trips > 1 ? 's' : ''})</span>
+                <span className="text-xs sm:text-sm text-gray-600">({car.trips} voyage{car.trips > 1 ? 's' : ''})</span>
               </div>
 
               {/* Key Features */}
-              <div className="flex flex-wrap items-center gap-6 text-sm text-gray-700">
-                <div className="flex items-center gap-2">
-                  <Users className="h-5 w-5 text-gray-500" />
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4 md:gap-6 text-xs sm:text-sm text-gray-700">
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <Users className="h-4 w-4 sm:h-5 sm:w-5 text-gray-500 flex-shrink-0" />
                   <span>{car.passengers} places</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Fuel className="h-5 w-5 text-gray-500" />
-                  <span>{car.fuelType}</span>
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <Fuel className="h-4 w-4 sm:h-5 sm:w-5 text-gray-500 flex-shrink-0" />
+                  <span className="truncate">{car.fuelType}</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Gauge className="h-5 w-5 text-gray-500" />
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <Gauge className="h-4 w-4 sm:h-5 sm:w-5 text-gray-500 flex-shrink-0" />
                   <span>{car.mpg} MPG</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Settings className="h-5 w-5 text-gray-500" />
-                  <span>{car.transmission}</span>
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <Settings className="h-4 w-4 sm:h-5 sm:w-5 text-gray-500 flex-shrink-0" />
+                  <span className="truncate">{car.transmission}</span>
                 </div>
               </div>
             </div>
@@ -346,11 +353,11 @@ export function CarDetails({ carId }: CarDetailsProps) {
 
             {/* Hosted by */}
             <div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">
+              <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-3 sm:mb-4">
                 Hébergé par
               </h2>
-              <div className="flex items-center gap-4">
-                <div className="relative h-16 w-16 rounded-full overflow-hidden bg-gray-200">
+              <div className="flex items-center gap-3 sm:gap-4">
+                <div className="relative h-12 w-12 sm:h-16 sm:w-16 rounded-full overflow-hidden bg-gray-200 flex-shrink-0">
                   <Image
                     src={car.host.avatar}
                     alt={car.host.name}
@@ -377,13 +384,13 @@ export function CarDetails({ carId }: CarDetailsProps) {
 
             {/* Vehicle features */}
             <div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">
+              <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-3 sm:mb-4">
                 Caractéristiques du véhicule
               </h2>
-              <div className="space-y-6">
+              <div className="space-y-4 sm:space-y-6">
                 <div>
-                  <h3 className="font-medium text-gray-900 mb-3">Sécurité</h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <h3 className="text-base sm:text-lg font-medium text-gray-900 mb-2 sm:mb-3">Sécurité</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
                     {car.safetyFeatures.map((feature: string, idx: number) => (
                       <div key={idx} className="flex items-center gap-2">
                         <Check className="h-5 w-5 text-green-600 flex-shrink-0" />
@@ -393,10 +400,10 @@ export function CarDetails({ carId }: CarDetailsProps) {
                   </div>
                 </div>
                 <div>
-                  <h3 className="font-medium text-gray-900 mb-3">
+                  <h3 className="text-base sm:text-lg font-medium text-gray-900 mb-2 sm:mb-3">
                     Connectivité des appareils
                   </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
                     {car.deviceConnectivity.map((feature: string, idx: number) => (
                       <div key={idx} className="flex items-center gap-2">
                         <Check className="h-5 w-5 text-green-600 flex-shrink-0" />
@@ -415,12 +422,12 @@ export function CarDetails({ carId }: CarDetailsProps) {
 
             {/* Included in the price */}
             <div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">
+              <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-3 sm:mb-4">
                 Inclus dans le prix
               </h2>
-              <div className="space-y-6">
+              <div className="space-y-4 sm:space-y-6">
                 <div>
-                  <h3 className="font-medium text-gray-900 mb-3">Confort</h3>
+                  <h3 className="text-base sm:text-lg font-medium text-gray-900 mb-2 sm:mb-3">Confort</h3>
                   <div className="space-y-4">
                     <div className="flex gap-3">
                       <div className="flex-shrink-0 mt-0.5">
@@ -461,7 +468,7 @@ export function CarDetails({ carId }: CarDetailsProps) {
                   </div>
                 </div>
                 <div>
-                  <h3 className="font-medium text-gray-900 mb-3">Tranquillité d'esprit</h3>
+                  <h3 className="text-base sm:text-lg font-medium text-gray-900 mb-2 sm:mb-3">Tranquillité d'esprit</h3>
                   <div className="space-y-4">
                     <div className="flex gap-3">
                       <div className="flex-shrink-0 mt-0.5">
@@ -503,8 +510,8 @@ export function CarDetails({ carId }: CarDetailsProps) {
 
             {/* Extras */}
             <div>
-              <div className="flex items-center gap-2 mb-4">
-                <h2 className="text-xl font-semibold text-gray-900">Extras</h2>
+              <div className="flex items-center gap-2 mb-3 sm:mb-4">
+                <h2 className="text-lg sm:text-xl font-semibold text-gray-900">Extras</h2>
                 <Info className="h-4 w-4 text-gray-500" />
               </div>
               <p className="text-sm text-gray-600 mb-4">
@@ -527,21 +534,21 @@ export function CarDetails({ carId }: CarDetailsProps) {
             </div>
           </div>
 
-          {/* Right Column - Booking Summary (Sticky) */}
+          {/* Right Column - Booking Summary (Sticky on desktop) */}
           <div className="lg:sticky lg:top-16 h-fit">
-            <div className="border rounded-2xl p-6 shadow-sm bg-white space-y-6">
+            <div className="border rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-sm bg-white space-y-4 sm:space-y-6">
               {/* Price Display */}
               <div>
                 <div className="flex items-baseline gap-2 mb-1">
-                  <span className="text-2xl line-through text-gray-400">
+                  <span className="text-xl sm:text-2xl line-through text-gray-400">
                     ${car.originalPrice}
                   </span>
-                  <span className="text-3xl font-bold text-gray-900">
+                  <span className="text-2xl sm:text-3xl font-bold text-gray-900">
                     ${car.currentPrice} total
                   </span>
                 </div>
-                <p className="text-sm text-gray-600 mb-1">Before taxes</p>
-                <p className="text-sm text-green-600 font-medium">
+                <p className="text-xs sm:text-sm text-gray-600 mb-1">Before taxes</p>
+                <p className="text-xs sm:text-sm text-green-600 font-medium">
                   {car.distanceIncluded} miles
                 </p>
               </div>
@@ -550,13 +557,13 @@ export function CarDetails({ carId }: CarDetailsProps) {
 
               {/* Your trip */}
               <div>
-                <h3 className="font-semibold text-gray-900 mb-4">Votre voyage</h3>
-                <div className="space-y-4">
+                <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-3 sm:mb-4">Votre voyage</h3>
+                <div className="space-y-3 sm:space-y-4">
                   <div>
-                    <label className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2 block">
+                    <label className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1.5 sm:mb-2 block">
                       Début du voyage
                     </label>
-                    <div className="flex gap-2">
+                    <div className="flex flex-col sm:flex-row gap-2">
                       <input
                         type="date"
                         value={tripStartDate}
@@ -567,15 +574,15 @@ export function CarDetails({ carId }: CarDetailsProps) {
                         type="time"
                         value={tripStartTime}
                         onChange={(e) => setTripStartTime(e.target.value)}
-                        className="w-32 px-3 py-2 border rounded-lg text-sm"
+                        className="w-full sm:w-32 px-3 py-2 border rounded-lg text-sm"
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2 block">
+                    <label className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1.5 sm:mb-2 block">
                       Fin du voyage
                     </label>
-                    <div className="flex gap-2">
+                    <div className="flex flex-col sm:flex-row gap-2">
                       <input
                         type="date"
                         value={tripEndDate}
@@ -586,21 +593,21 @@ export function CarDetails({ carId }: CarDetailsProps) {
                         type="time"
                         value={tripEndTime}
                         onChange={(e) => setTripEndTime(e.target.value)}
-                        className="w-32 px-3 py-2 border rounded-lg text-sm"
+                        className="w-full sm:w-32 px-3 py-2 border rounded-lg text-sm"
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2 block">
+                    <label className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1.5 sm:mb-2 block">
                       Lieu de prise et retour
                     </label>
                     <div className="flex items-center gap-2 px-3 py-2 border rounded-lg">
-                      <MapPin className="h-4 w-4 text-gray-500" />
-                      <span className="text-sm text-gray-900">{car.location}</span>
+                      <MapPin className="h-4 w-4 text-gray-500 flex-shrink-0" />
+                      <span className="text-xs sm:text-sm text-gray-900 truncate">{car.location}</span>
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-6 w-6 ml-auto"
+                        className="h-6 w-6 ml-auto flex-shrink-0"
                       >
                         <Settings className="h-4 w-4" />
                       </Button>
@@ -613,7 +620,7 @@ export function CarDetails({ carId }: CarDetailsProps) {
 
               {/* Trip Savings */}
               <div>
-                <h3 className="font-semibold text-gray-900 mb-2">Économies</h3>
+                <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-2">Économies</h3>
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-gray-600">Réduction 3+ jours</span>
                   <span className="font-semibold text-gray-900">
@@ -623,7 +630,7 @@ export function CarDetails({ carId }: CarDetailsProps) {
               </div>
 
               {/* Continue Button */}
-              <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white text-base font-semibold py-6 rounded-xl">
+              <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white text-sm sm:text-base font-semibold py-4 sm:py-6 rounded-lg sm:rounded-xl">
                 Continuer
               </Button>
 
@@ -631,7 +638,7 @@ export function CarDetails({ carId }: CarDetailsProps) {
 
               {/* Cancellation policy */}
               <div>
-                <h3 className="font-semibold text-gray-900 mb-2">
+                <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-2">
                   Politique d'annulation
                 </h3>
                 <div className="flex items-start gap-3">
@@ -651,7 +658,7 @@ export function CarDetails({ carId }: CarDetailsProps) {
 
               {/* Payment options */}
               <div>
-                <h3 className="font-semibold text-gray-900 mb-2">Options de paiement</h3>
+                <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-2">Options de paiement</h3>
                 <div className="flex items-start gap-3">
                   <CreditCard className="h-5 w-5 text-gray-600 flex-shrink-0 mt-0.5" />
                   <div>
@@ -667,7 +674,7 @@ export function CarDetails({ carId }: CarDetailsProps) {
 
               {/* Distance included */}
               <div>
-                <h3 className="font-semibold text-gray-900 mb-2">
+                <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-2">
                   Distance incluse
                 </h3>
                 <div className="flex items-start gap-3">
@@ -687,7 +694,7 @@ export function CarDetails({ carId }: CarDetailsProps) {
 
               {/* Insurance & Protection */}
               <div>
-                <h3 className="font-semibold text-gray-900 mb-2">
+                <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-2">
                   Assurance et protection
                 </h3>
                 <div className="flex items-start gap-3">
@@ -741,114 +748,12 @@ export function CarDetails({ carId }: CarDetailsProps) {
       </div>
 
       {/* Full-Screen Gallery Modal */}
-      <Dialog open={isGalleryOpen} onOpenChange={setIsGalleryOpen}>
-        <DialogContent 
-          className="max-w-full w-full h-full max-h-full p-0 bg-black/95 border-0 rounded-none flex flex-col inset-0 translate-x-0 translate-y-0 data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
-          showCloseButton={false}
-        >
-          {/* Accessibility Title */}
-          <DialogTitle className="sr-only">
-            Galerie de photos - {car.name} {car.year}
-          </DialogTitle>
-
-          {/* Clean Top Bar */}
-          <div className="absolute top-0 left-0 right-0 z-50">
-            <div className="flex items-center justify-between px-6 py-4">
-              {/* Back Button */}
-              <Button
-                variant="ghost"
-                size="icon"
-                className="text-white/90 hover:text-white hover:bg-white/10 rounded-full h-10 w-10 transition-all"
-                onClick={() => setIsGalleryOpen(false)}
-              >
-                <ArrowLeft className="h-5 w-5" />
-              </Button>
-
-              {/* Page Counter - Centered and Minimal */}
-              <div className="absolute left-1/2 -translate-x-1/2">
-                <div className="bg-black/40 backdrop-blur-md px-4 py-1.5 rounded-full">
-                  <span className="text-white text-sm font-medium">
-                    {galleryIndex + 1} / {car.images.length}
-                  </span>
-                </div>
-              </div>
-
-              {/* Right Actions */}
-              <div className="flex items-center gap-1">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="text-white/90 hover:text-white hover:bg-white/10 rounded-full h-10 w-10 transition-all"
-                  onClick={() => setIsFavorite(!isFavorite)}
-                >
-                  <Heart
-                    className={`h-5 w-5 transition-all ${isFavorite ? "fill-red-500 text-red-500" : ""}`}
-                  />
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="text-white/90 hover:text-white hover:bg-white/10 rounded-full h-10 w-10 transition-all"
-                >
-                  <Share2 className="h-5 w-5" />
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="text-white/90 hover:text-white hover:bg-white/10 rounded-full h-10 w-10 transition-all"
-                  onClick={() => setIsGalleryOpen(false)}
-                >
-                  <X className="h-5 w-5" />
-                </Button>
-              </div>
-            </div>
-          </div>
-
-          {/* Main Image Container */}
-          <div className="flex-1 relative flex items-center justify-center min-h-0 w-full">
-            {/* Left Navigation - Subtle and Elegant */}
-            {car.images.length > 1 && (
-              <Button
-                variant="ghost"
-                size="icon"
-                className="absolute left-6 text-white/80 hover:text-white hover:bg-white/10 rounded-full z-50 h-14 w-14 transition-all backdrop-blur-sm bg-black/20"
-                onClick={(e) => {
-                  e.stopPropagation()
-                  setGalleryIndex((prev) => (prev > 0 ? prev - 1 : car.images.length - 1))
-                }}
-              >
-                <ChevronLeft className="h-7 w-7" />
-              </Button>
-            )}
-
-            {/* Current Image - Centered */}
-            <div className="relative w-full h-full flex items-center justify-center p-4">
-              <Image
-                src={car.images[galleryIndex] || car.image}
-                alt={`${car.name} ${car.year} - Photo ${galleryIndex + 1}`}
-                fill
-                className="object-contain"
-                priority
-              />
-            </div>
-
-            {/* Right Navigation - Subtle and Elegant */}
-            {car.images.length > 1 && (
-              <Button
-                variant="ghost"
-                size="icon"
-                className="absolute right-6 text-white/80 hover:text-white hover:bg-white/10 rounded-full z-50 h-14 w-14 transition-all backdrop-blur-sm bg-black/20"
-                onClick={(e) => {
-                  e.stopPropagation()
-                  setGalleryIndex((prev) => (prev < car.images.length - 1 ? prev + 1 : 0))
-                }}
-              >
-                <ChevronRight className="h-7 w-7" />
-              </Button>
-            )}
-          </div>
-        </DialogContent>
-      </Dialog>
+      <GalleryModal
+        images={car.images}
+        isOpen={isGalleryOpen}
+        onClose={() => setIsGalleryOpen(false)}
+        initialIndex={galleryIndex}
+      />
     </div>
   )
 }
