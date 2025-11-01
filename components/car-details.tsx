@@ -6,6 +6,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { GalleryModal } from "@/components/gallery-modal"
+import { GalleryFrameModal } from "@/components/gallery-frame-modal"
 import {
   Star,
   Heart,
@@ -173,13 +174,20 @@ export function CarDetails({ carId }: CarDetailsProps) {
   const [tripEndTime, setTripEndTime] = useState("10:00")
 
   const displayedImages = car.images.slice(0, 3)
-  const [isGalleryOpen, setIsGalleryOpen] = useState(false)
+  const [isGalleryFrameOpen, setIsGalleryFrameOpen] = useState(false)
+  const [isGalleryModalOpen, setIsGalleryModalOpen] = useState(false)
   const [galleryIndex, setGalleryIndex] = useState(0)
 
-  // Open gallery when clicking on any image
-  const openGallery = (index: number) => {
+  // Open gallery frame when clicking on main image or thumbnails
+  const openGalleryFrame = () => {
+    setIsGalleryFrameOpen(true)
+  }
+
+  // Open gallery modal from frame (called internally by GalleryFrameModal)
+  const openGalleryModal = (index: number) => {
     setGalleryIndex(index)
-    setIsGalleryOpen(true)
+    setIsGalleryModalOpen(true)
+    setIsGalleryFrameOpen(false) // Close frame when opening modal
   }
 
 
@@ -218,11 +226,11 @@ export function CarDetails({ carId }: CarDetailsProps) {
             style={{
               aspectRatio: '16/10'
             }}
-            onClick={() => openGallery(selectedImage)}
+            onClick={openGalleryFrame}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault()
-                openGallery(selectedImage)
+                openGalleryFrame()
               }
             }}
             tabIndex={0}
@@ -250,15 +258,11 @@ export function CarDetails({ carId }: CarDetailsProps) {
             {/* Upper right thumbnail */}
             <div
               className="relative aspect-[16/10] rounded-tr-xl overflow-hidden bg-gray-100 cursor-pointer hover:opacity-90 transition-opacity group"
-              onClick={() => {
-                setSelectedImage(0)
-                openGallery(0)
-              }}
+              onClick={openGalleryFrame}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault()
-                  setSelectedImage(0)
-                  openGallery(0)
+                  openGalleryFrame()
                 }
               }}
               tabIndex={0}
@@ -290,11 +294,11 @@ export function CarDetails({ carId }: CarDetailsProps) {
             {/* Bottom right thumbnail with "View X photos" overlay */}
             <div 
               className="relative aspect-[16/10] rounded-br-xl overflow-hidden bg-gray-100 cursor-pointer hover:opacity-90 transition-opacity group"
-              onClick={() => openGallery(2)}
+              onClick={openGalleryFrame}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault()
-                  openGallery(2)
+                  openGalleryFrame()
                 }
               }}
               tabIndex={0}
@@ -754,11 +758,18 @@ export function CarDetails({ carId }: CarDetailsProps) {
         </div>
       </div>
 
-      {/* Full-Screen Gallery Modal */}
+      {/* Gallery Frame Modal - Shows all photos in pattern */}
+      <GalleryFrameModal
+        images={car.images}
+        isOpen={isGalleryFrameOpen}
+        onClose={() => setIsGalleryFrameOpen(false)}
+      />
+
+      {/* Full-Screen Gallery Modal - Opens from frame */}
       <GalleryModal
         images={car.images}
-        isOpen={isGalleryOpen}
-        onClose={() => setIsGalleryOpen(false)}
+        isOpen={isGalleryModalOpen}
+        onClose={() => setIsGalleryModalOpen(false)}
         initialIndex={galleryIndex}
       />
     </div>
