@@ -1,8 +1,10 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { Star, Users, Calendar, MapPin } from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
 
 interface CarCardProps {
+  id?: number | string
   name: string
   year: number
   rating: number
@@ -18,6 +20,7 @@ interface CarCardProps {
 }
 
 export function CarCard({ 
+  id,
   name, 
   year, 
   rating, 
@@ -31,7 +34,7 @@ export function CarCard({
   transmission,
   fuel
 }: CarCardProps) {
-  return (
+  const cardContent = (
     <Card className="group relative overflow-hidden bg-white dark:bg-gray-900 rounded-2xl shadow-sm hover:shadow-2xl transition-all duration-500 cursor-pointer border-0">
       {/* Gradient overlay for modern look */}
       <div className="absolute inset-0 bg-gradient-to-br from-blue-50/20 via-transparent to-purple-50/20 dark:from-blue-900/10 dark:to-purple-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -116,4 +119,14 @@ export function CarCard({
       </CardContent>
     </Card>
   )
+
+  if (id) {
+    return (
+      <Link href={`/cars/${id}`} className="block">
+        {cardContent}
+      </Link>
+    )
+  }
+
+  return cardContent
 }
