@@ -40,10 +40,10 @@ export function HeroSearch() {
                 <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="max-w-2xl sm:max-w-3xl mx-auto text-center mb-6 sm:mb-8 lg:mb-10">
                   <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-3 text-balance">
-                    Trouvez votre véhicule parfait
+                    Roulez sans attendre
                   </h1>
                   <p className="text-sm sm:text-base md:text-lg text-primary-foreground/90">
-                    Louez des voitures auprès d'hôtes locaux de confiance, où que vous alliez
+                    Louez une voiture américaine moderne, rapide et facile, partout à Abidjan.
                   </p>
                 </div>
 
