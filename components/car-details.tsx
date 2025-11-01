@@ -169,7 +169,6 @@ export function CarDetails({ carId }: CarDetailsProps) {
   const [tripEndTime, setTripEndTime] = useState("10:00")
 
   const displayedImages = car.images.slice(0, 3)
-  const remainingImages = car.images.length - 3
 
   return (
     <div className="min-h-screen bg-white">
@@ -199,9 +198,9 @@ export function CarDetails({ carId }: CarDetailsProps) {
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         {/* Image Gallery */}
-        <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-4 mb-8 mt-6">
+        <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-2 mb-8 mt-6">
           {/* Main Image */}
-          <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-gray-100">
+          <div className="relative aspect-[16/10] rounded-tl-2xl rounded-bl-2xl overflow-hidden bg-gray-100">
             <Image
               src={car.images[selectedImage] || car.image}
               alt={`${car.name} ${car.year}`}
@@ -212,57 +211,52 @@ export function CarDetails({ carId }: CarDetailsProps) {
           </div>
 
           {/* Thumbnail Gallery */}
-          <div className="flex flex-col gap-4">
-            {displayedImages.slice(0, 2).map((img, idx) => (
-              <div
-                key={idx}
-                className="relative aspect-[16/10] rounded-xl overflow-hidden bg-gray-100 cursor-pointer hover:opacity-90 transition-opacity group"
-                onClick={() => setSelectedImage(idx)}
-              >
-                <Image
-                  src={img}
-                  alt={`${car.name} view ${idx + 1}`}
-                  fill
-                  className="object-cover"
-                />
-                {idx === 0 && (
-                  <div className="absolute top-3 right-3">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 rounded-full bg-white/90 backdrop-blur-sm hover:bg-white"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        setIsFavorite(!isFavorite)
-                      }}
-                    >
-                      <Heart
-                        className={`h-4 w-4 ${isFavorite ? "fill-red-500 text-red-500" : ""}`}
-                      />
-                    </Button>
-                  </div>
-                )}
+          <div className="flex flex-col gap-2">
+            {/* Upper right thumbnail */}
+            <div
+              className="relative aspect-[16/10] rounded-tr-2xl overflow-hidden bg-gray-100 cursor-pointer hover:opacity-90 transition-opacity group"
+              onClick={() => setSelectedImage(0)}
+            >
+              <Image
+                src={displayedImages[0] || car.image}
+                alt={`${car.name} view 1`}
+                fill
+                className="object-cover"
+              />
+              <div className="absolute top-3 right-3">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-8 w-8 rounded-full bg-white/90 backdrop-blur-sm hover:bg-white"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    setIsFavorite(!isFavorite)
+                  }}
+                >
+                  <Heart
+                    className={`h-4 w-4 ${isFavorite ? "fill-red-500 text-red-500" : ""}`}
+                  />
+                </Button>
               </div>
-            ))}
-            {remainingImages > 0 && (
-              <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-gray-100 cursor-pointer hover:opacity-90 transition-opacity group">
-                <Image
-                  src={displayedImages[2]}
-                  alt={`${car.name} view 3`}
-                  fill
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                  <Button
-                    variant="secondary"
-                    className="bg-white/90 hover:bg-white text-gray-900"
-                  >
-                    <Camera className="h-4 w-4 mr-2" />
-                    View {car.images.length} photos
-                  </Button>
-                </div>
+            </div>
+            {/* Bottom right thumbnail with "View X photos" overlay */}
+            <div className="relative aspect-[16/10] rounded-br-2xl overflow-hidden bg-gray-100 cursor-pointer hover:opacity-90 transition-opacity group">
+              <Image
+                src={displayedImages[2] || car.images[2] || car.image}
+                alt={`${car.name} view 3`}
+                fill
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                <Button
+                  variant="secondary"
+                  className="bg-white/90 hover:bg-white text-gray-900"
+                >
+                  <Camera className="h-4 w-4 mr-2" />
+                  Voir {car.images.length} photos
+                </Button>
               </div>
-            )}
+            </div>
           </div>
         </div>
 
@@ -347,7 +341,7 @@ export function CarDetails({ carId }: CarDetailsProps) {
                 <div>
                   <h3 className="font-medium text-gray-900 mb-3">Sécurité</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {car.safetyFeatures.map((feature, idx) => (
+                    {car.safetyFeatures.map((feature: string, idx: number) => (
                       <div key={idx} className="flex items-center gap-2">
                         <Check className="h-5 w-5 text-green-600 flex-shrink-0" />
                         <span className="text-gray-700">{feature}</span>
@@ -360,7 +354,7 @@ export function CarDetails({ carId }: CarDetailsProps) {
                     Connectivité des appareils
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {car.deviceConnectivity.map((feature, idx) => (
+                    {car.deviceConnectivity.map((feature: string, idx: number) => (
                       <div key={idx} className="flex items-center gap-2">
                         <Check className="h-5 w-5 text-green-600 flex-shrink-0" />
                         <span className="text-gray-700">{feature}</span>
