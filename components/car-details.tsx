@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { GalleryModal } from "@/components/gallery-modal"
 import { GalleryFrameModal } from "@/components/gallery-frame-modal"
+import { Footer } from "@/components/footer"
 import {
   Star,
   Heart,
@@ -30,7 +31,6 @@ import {
   X,
   Menu,
   UserCircle,
-  Handshake,
 } from "lucide-react"
 
 // Sample car data - in production, this would come from an API
@@ -91,6 +91,7 @@ const getCarData = (id: string) => {
     vehicleType: "Petite SUV",
     rating: 5.0,
     trips: 8,
+    totalRatings: 59,
     originalPrice: 325,
     currentPrice: 312,
     image: "/bmw-x5-suv.png",
@@ -99,6 +100,13 @@ const getCarData = (id: string) => {
     mpg: 21,
     transmission: "Automatic transmission",
     location: "Abidjan, Côte d'Ivoire",
+    ratingByTopic: {
+      cleanliness: 5.0,
+      maintenance: 4.9,
+      communication: 5.0,
+      convenience: 4.9,
+      accuracy: 5.0,
+    },
     reviews: [
       {
         name: "Marie K.",
@@ -320,17 +328,6 @@ export function CarDetails({ carId }: CarDetailsProps) {
               </Link>
               
               <div className="flex-1" />
-              
-              {/* En vente button - Homepage Style */}
-              <Button 
-                variant="outline" 
-                size="default" 
-                className="border-gray-300 text-gray-700 hover:bg-gradient-to-r hover:from-blue-500 hover:to-purple-600 hover:text-white hover:border-transparent transition-all duration-300 rounded-xl sm:rounded-2xl px-4 sm:px-6 py-3 sm:py-3.5 text-sm sm:text-base font-medium shadow-sm hover:shadow-lg backdrop-blur-sm"
-              >
-                <Handshake className="h-4 w-4 sm:h-5 sm:w-5 mr-2 sm:mr-2.5" />
-                <span className="hidden sm:inline">En vente</span>
-                <span className="sm:hidden">Vente</span>
-              </Button>
               
               {/* Combined Menu and User Icons with Dropdown - Homepage Style */}
               <div className="relative" ref={menuRef}>
@@ -819,15 +816,55 @@ export function CarDetails({ carId }: CarDetailsProps) {
                   </h2>
                   <div className="flex items-center gap-2">
                     <div className="flex items-center gap-1">
-                      <Star className="h-5 w-5 fill-yellow-400 text-yellow-400" />
-                      <span className="text-lg font-bold text-gray-900">{car.rating}</span>
+                      <Star className="h-6 w-6 sm:h-7 sm:w-7 fill-purple-600 text-purple-600" />
+                      <span className="text-2xl sm:text-3xl font-bold text-gray-900">{car.rating}</span>
                     </div>
                     <span className="text-sm text-gray-600">
-                      ({car.reviews?.length || 0} évaluation{car.reviews && car.reviews.length > 1 ? 's' : ''})
+                      ({car.totalRatings || car.reviews?.length || 0} évaluation{car.totalRatings || car.reviews?.length ? 's' : ''})
                     </span>
                   </div>
                 </div>
               </div>
+
+              {/* Ratings by Topic Chart */}
+              {car.ratingByTopic && (
+                <div className="mb-6 sm:mb-8">
+                  <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-4 sm:mb-5">
+                    Évaluations par sujet
+                  </h3>
+                  <div className="space-y-4 sm:space-y-5">
+                    {Object.entries(car.ratingByTopic).map(([topic, rating]: [string, any]) => {
+                      const topicLabels: Record<string, string> = {
+                        cleanliness: "Propreté",
+                        maintenance: "Entretien",
+                        communication: "Communication",
+                        convenience: "Commodité",
+                        accuracy: "Précision",
+                      }
+                      const percentage = (rating / 5) * 100
+                      return (
+                        <div key={topic} className="space-y-2">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm sm:text-base font-medium text-gray-700 capitalize">
+                              {topicLabels[topic] || topic}
+                            </span>
+                            <span className="text-sm sm:text-base font-semibold text-gray-900">{rating}</span>
+                          </div>
+                          <div className="relative h-2 bg-gray-200 rounded-full overflow-hidden">
+                            <div
+                              className="h-full bg-purple-600 rounded-full transition-all duration-500"
+                              style={{ width: `${percentage}%` }}
+                            />
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+                  <p className="text-xs sm:text-sm text-gray-600 mt-4 sm:mt-5">
+                    Basé sur {car.totalRatings || car.reviews?.length || 0} évaluation{car.totalRatings || car.reviews?.length ? 's' : ''} de client{car.totalRatings || car.reviews?.length ? 's' : ''}
+                  </p>
+                </div>
+              )}
               
               <div className="space-y-6">
                 {car.reviews?.map((review: any, index: number) => (
@@ -1188,6 +1225,9 @@ export function CarDetails({ carId }: CarDetailsProps) {
         onClose={() => setIsGalleryModalOpen(false)}
         initialIndex={galleryIndex}
       />
+
+      {/* Footer */}
+      <Footer />
     </div>
   )
 }
