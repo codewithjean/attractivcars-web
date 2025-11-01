@@ -30,7 +30,7 @@ import {
   X,
   Menu,
   UserCircle,
-  Sparkles,
+  Handshake,
 } from "lucide-react"
 
 // Sample car data - in production, this would come from an API
@@ -183,12 +183,31 @@ export function CarDetails({ carId }: CarDetailsProps) {
   const [isFavorite, setIsFavorite] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeTab, setActiveTab] = useState("apercu")
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
   
   // Refs for scroll-to-section functionality
   const overviewRef = useRef<HTMLDivElement>(null)
   const featuresRef = useRef<HTMLDivElement>(null)
   const reviewsRef = useRef<HTMLDivElement>(null)
   const locationRef = useRef<HTMLDivElement>(null)
+
+  // Close menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setIsMenuOpen(false)
+      }
+    }
+
+    if (isMenuOpen) {
+      document.addEventListener('mousedown', handleClickOutside)
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [isMenuOpen])
 
   // Default dates set to next week
   const nextWeek = new Date()
@@ -283,48 +302,111 @@ export function CarDetails({ carId }: CarDetailsProps) {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Top Bar - Turo Style (shown when not scrolled) */}
+      {/* Top Bar - Homepage Style (shown when not scrolled) */}
       {!isScrolled && (
-        <div className="sticky top-0 z-30 bg-white border-b">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
-            <div className="flex items-center gap-4 h-16">
-              {/* Logo - Turo style (black tag shape) */}
-              <Link href="/" className="flex items-center">
-                <div className="relative bg-black text-white px-3 py-2 flex items-center pr-6">
-                  <span className="text-xs sm:text-sm font-bold tracking-tight">DRIVESHARE</span>
-                  <div className="absolute right-0 top-0 bottom-0 w-4 bg-black transform skew-x-[20deg] translate-x-2"></div>
+        <div className="sticky top-0 z-30 bg-white border-b backdrop-blur-md bg-white/90">
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-50/30 via-transparent to-purple-50/30 opacity-50" />
+          <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+            <div className="flex items-center gap-2 sm:gap-3 lg:gap-4 h-16 sm:h-20">
+              {/* Logo - Homepage Style */}
+              <Link 
+                href="/" 
+                className="group flex items-center gap-2 sm:gap-3 font-bold text-lg sm:text-xl lg:text-2xl text-gray-900 hover:text-blue-600 transition-colors duration-300"
+              >
+                <div className="relative p-2 sm:p-2.5 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl sm:rounded-2xl shadow-md group-hover:shadow-xl transition-all duration-300 group-hover:scale-105">
+                  <Car className="h-5 w-5 sm:h-6 sm:w-6 lg:h-7 lg:w-7 text-white" />
                 </div>
+                <span className="tracking-tight">DriveShare</span>
               </Link>
               
               <div className="flex-1" />
               
-              {/* En vente button */}
-              <Button
-                variant="outline"
-                size="sm"
-                className="rounded-lg border-gray-300 hover:bg-gray-50"
+              {/* En vente button - Homepage Style */}
+              <Button 
+                variant="outline" 
+                size="default" 
+                className="border-gray-300 text-gray-700 hover:bg-gradient-to-r hover:from-blue-500 hover:to-purple-600 hover:text-white hover:border-transparent transition-all duration-300 rounded-xl sm:rounded-2xl px-4 sm:px-6 py-3 sm:py-3.5 text-sm sm:text-base font-medium shadow-sm hover:shadow-lg backdrop-blur-sm"
               >
-                <Sparkles className="h-4 w-4 mr-2" />
-                En vente
+                <Handshake className="h-4 w-4 sm:h-5 sm:w-5 mr-2 sm:mr-2.5" />
+                <span className="hidden sm:inline">En vente</span>
+                <span className="sm:hidden">Vente</span>
               </Button>
               
-              {/* Menu icon */}
-              <Button
-                variant="ghost"
-                size="icon"
-                className="rounded-full"
-              >
-                <Menu className="h-5 w-5" />
-              </Button>
-              
-              {/* Profile icon */}
-              <Button
-                variant="ghost"
-                size="icon"
-                className="rounded-full"
-              >
-                <UserCircle className="h-5 w-5" />
-              </Button>
+              {/* Combined Menu and User Icons with Dropdown - Homepage Style */}
+              <div className="relative" ref={menuRef}>
+                <Button 
+                  onClick={() => setIsMenuOpen(!isMenuOpen)}
+                  variant="ghost" 
+                  size="default" 
+                  className="text-gray-700 hover:bg-gradient-to-r hover:from-blue-500 hover:to-purple-600 hover:text-white transition-all duration-300 rounded-xl sm:rounded-2xl p-3 sm:p-3.5 flex items-center gap-2 sm:gap-2.5 shadow-sm hover:shadow-lg backdrop-blur-sm"
+                >
+                  <Menu className="h-6 w-6 sm:h-7 sm:w-7" />
+                  <UserCircle className="h-6 w-6 sm:h-7 sm:w-7" />
+                </Button>
+                
+                {/* Dropdown Menu - Homepage Style */}
+                {isMenuOpen && (
+                  <div className="absolute right-0 mt-2 w-52 sm:w-56 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-gray-200/50 py-2 z-50 overflow-hidden">
+                    {/* Gradient accent at top */}
+                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-purple-600" />
+                    
+                    <div className="pt-1">
+                      <Link 
+                        href="/trips" 
+                        className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:text-blue-600 transition-all duration-200"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        Mes voyages
+                      </Link>
+                      <Link 
+                        href="/profile" 
+                        className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:text-blue-600 transition-all duration-200"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        Profil
+                      </Link>
+                      <Link 
+                        href="/account" 
+                        className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:text-blue-600 transition-all duration-200"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        Compte
+                      </Link>
+                      <Link 
+                        href="/why-choose" 
+                        className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:text-blue-600 transition-all duration-200"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        Pourquoi choisir
+                      </Link>
+                      <Link 
+                        href="/contact" 
+                        className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:text-blue-600 transition-all duration-200"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        Support client
+                      </Link>
+                      <Link 
+                        href="/legal" 
+                        className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:text-blue-600 transition-all duration-200"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        Légal
+                      </Link>
+                      <hr className="my-2 border-gray-200" />
+                      <button 
+                        className="block w-full text-left px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-red-600 hover:bg-gradient-to-r hover:from-red-50 hover:to-pink-50 transition-all duration-200"
+                        onClick={() => {
+                          setIsMenuOpen(false)
+                          // Add logout logic here
+                        }}
+                      >
+                        Se déconnecter
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -332,15 +414,19 @@ export function CarDetails({ carId }: CarDetailsProps) {
 
       {/* Scrolled Header - With tabs, pricing, and continue button */}
       {isScrolled && (
-        <div className="fixed top-0 left-0 right-0 z-30 bg-white border-b shadow-sm">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div className="fixed top-0 left-0 right-0 z-30 bg-white border-b shadow-sm backdrop-blur-md bg-white/90">
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-50/30 via-transparent to-purple-50/30 opacity-50" />
+          <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
             <div className="flex items-center gap-3 sm:gap-4 h-16">
-              {/* Logo */}
-              <Link href="/" className="flex items-center flex-shrink-0">
-                <div className="relative bg-black text-white px-3 py-2 flex items-center">
-                  <span className="text-xs sm:text-sm font-bold tracking-tight">DRIVESHARE</span>
-                  <div className="absolute right-0 top-0 bottom-0 w-3 bg-black transform skew-x-12 translate-x-2"></div>
+              {/* Logo - Homepage Style */}
+              <Link 
+                href="/" 
+                className="group flex items-center gap-2 font-bold text-base sm:text-lg text-gray-900 hover:text-blue-600 transition-colors duration-300 flex-shrink-0"
+              >
+                <div className="relative p-1.5 sm:p-2 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg sm:rounded-xl shadow-md">
+                  <Car className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
                 </div>
+                <span className="tracking-tight hidden sm:inline">DriveShare</span>
               </Link>
               
               {/* Navigation Tabs */}
