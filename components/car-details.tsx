@@ -1,10 +1,15 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+} from "@/components/ui/dialog"
 import {
   Star,
   Heart,
@@ -23,6 +28,9 @@ import {
   Mail,
   ArrowLeft,
   Camera,
+  ChevronLeft,
+  ChevronRight,
+  X,
 } from "lucide-react"
 
 // Sample car data - in production, this would come from an API
@@ -169,6 +177,32 @@ export function CarDetails({ carId }: CarDetailsProps) {
   const [tripEndTime, setTripEndTime] = useState("10:00")
 
   const displayedImages = car.images.slice(0, 3)
+  const [isGalleryOpen, setIsGalleryOpen] = useState(false)
+  const [galleryIndex, setGalleryIndex] = useState(0)
+
+  // Open gallery when clicking on any image
+  const openGallery = (index: number) => {
+    setGalleryIndex(index)
+    setIsGalleryOpen(true)
+  }
+
+  // Navigate gallery with keyboard
+  useEffect(() => {
+    if (!isGalleryOpen) return
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowLeft') {
+        setGalleryIndex((prev) => (prev > 0 ? prev - 1 : car.images.length - 1))
+      } else if (e.key === 'ArrowRight') {
+        setGalleryIndex((prev) => (prev < car.images.length - 1 ? prev + 1 : 0))
+      } else if (e.key === 'Escape') {
+        setIsGalleryOpen(false)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isGalleryOpen, car.images.length])
 
   return (
     <div className="min-h-screen bg-white">
@@ -198,9 +232,15 @@ export function CarDetails({ carId }: CarDetailsProps) {
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         {/* Image Gallery */}
-        <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-2 mb-8 mt-6">
-          {/* Main Image */}
-          <div className="relative aspect-[16/10] rounded-tl-2xl rounded-bl-2xl overflow-hidden bg-gray-100">
+        <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-2 mb-8 mt-6 items-start">
+          {/* Main Image - Height matches combined height of 2 thumbnails + gap */}
+          <div 
+            className="relative rounded-tl-xl rounded-bl-xl overflow-hidden bg-gray-100 cursor-pointer hover:opacity-95 transition-opacity" 
+            style={{
+              aspectRatio: '16/10.13'
+            }}
+            onClick={() => openGallery(selectedImage)}
+          >
             <Image
               src={car.images[selectedImage] || car.image}
               alt={`${car.name} ${car.year}`}
@@ -214,8 +254,11 @@ export function CarDetails({ carId }: CarDetailsProps) {
           <div className="flex flex-col gap-2">
             {/* Upper right thumbnail */}
             <div
-              className="relative aspect-[16/10] rounded-tr-2xl overflow-hidden bg-gray-100 cursor-pointer hover:opacity-90 transition-opacity group"
-              onClick={() => setSelectedImage(0)}
+              className="relative aspect-[16/10] rounded-tr-xl overflow-hidden bg-gray-100 cursor-pointer hover:opacity-90 transition-opacity group"
+              onClick={() => {
+                setSelectedImage(0)
+                openGallery(0)
+              }}
             >
               <Image
                 src={displayedImages[0] || car.image}
@@ -240,21 +283,21 @@ export function CarDetails({ carId }: CarDetailsProps) {
               </div>
             </div>
             {/* Bottom right thumbnail with "View X photos" overlay */}
-            <div className="relative aspect-[16/10] rounded-br-2xl overflow-hidden bg-gray-100 cursor-pointer hover:opacity-90 transition-opacity group">
+            <div 
+              className="relative aspect-[16/10] rounded-br-xl overflow-hidden bg-gray-100 cursor-pointer hover:opacity-90 transition-opacity group"
+              onClick={() => openGallery(2)}
+            >
               <Image
                 src={displayedImages[2] || car.images[2] || car.image}
                 alt={`${car.name} view 3`}
                 fill
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                <Button
-                  variant="secondary"
-                  className="bg-white/90 hover:bg-white text-gray-900"
-                >
-                  <Camera className="h-4 w-4 mr-2" />
-                  Voir {car.images.length} photos
-                </Button>
+              <div className="absolute inset-0 bg-black/40 flex items-center justify-center pointer-events-none">
+                <div className="bg-white/90 hover:bg-white text-gray-900 px-4 py-2 rounded-lg flex items-center gap-2 pointer-events-auto">
+                  <Camera className="h-4 w-4" />
+                  <span>Voir {car.images.length} photos</span>
+                </div>
               </div>
             </div>
           </div>
@@ -696,6 +739,117 @@ export function CarDetails({ carId }: CarDetailsProps) {
           </div>
         </div>
       </div>
+
+      {/* Full-Screen Gallery Modal */}
+      <Dialog open={isGalleryOpen} onOpenChange={setIsGalleryOpen}>
+        <DialogContent 
+          className="max-w-full w-full h-full max-h-full p-0 bg-black/95 border-0 rounded-none flex flex-col inset-0 translate-x-0 translate-y-0 data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
+          showCloseButton={false}
+        >
+          {/* Accessibility Title */}
+          <DialogTitle className="sr-only">
+            Galerie de photos - {car.name} {car.year}
+          </DialogTitle>
+
+          {/* Clean Top Bar */}
+          <div className="absolute top-0 left-0 right-0 z-50">
+            <div className="flex items-center justify-between px-6 py-4">
+              {/* Back Button */}
+              <Button
+                variant="ghost"
+                size="icon"
+                className="text-white/90 hover:text-white hover:bg-white/10 rounded-full h-10 w-10 transition-all"
+                onClick={() => setIsGalleryOpen(false)}
+              >
+                <ArrowLeft className="h-5 w-5" />
+              </Button>
+
+              {/* Page Counter - Centered and Minimal */}
+              <div className="absolute left-1/2 -translate-x-1/2">
+                <div className="bg-black/40 backdrop-blur-md px-4 py-1.5 rounded-full">
+                  <span className="text-white text-sm font-medium">
+                    {galleryIndex + 1} / {car.images.length}
+                  </span>
+                </div>
+              </div>
+
+              {/* Right Actions */}
+              <div className="flex items-center gap-1">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="text-white/90 hover:text-white hover:bg-white/10 rounded-full h-10 w-10 transition-all"
+                  onClick={() => setIsFavorite(!isFavorite)}
+                >
+                  <Heart
+                    className={`h-5 w-5 transition-all ${isFavorite ? "fill-red-500 text-red-500" : ""}`}
+                  />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="text-white/90 hover:text-white hover:bg-white/10 rounded-full h-10 w-10 transition-all"
+                >
+                  <Share2 className="h-5 w-5" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="text-white/90 hover:text-white hover:bg-white/10 rounded-full h-10 w-10 transition-all"
+                  onClick={() => setIsGalleryOpen(false)}
+                >
+                  <X className="h-5 w-5" />
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          {/* Main Image Container */}
+          <div className="flex-1 relative flex items-center justify-center min-h-0 w-full">
+            {/* Left Navigation - Subtle and Elegant */}
+            {car.images.length > 1 && (
+              <Button
+                variant="ghost"
+                size="icon"
+                className="absolute left-6 text-white/80 hover:text-white hover:bg-white/10 rounded-full z-50 h-14 w-14 transition-all backdrop-blur-sm bg-black/20"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setGalleryIndex((prev) => (prev > 0 ? prev - 1 : car.images.length - 1))
+                }}
+              >
+                <ChevronLeft className="h-7 w-7" />
+              </Button>
+            )}
+
+            {/* Current Image - Centered */}
+            <div className="relative w-full h-full flex items-center justify-center p-4">
+              <Image
+                src={car.images[galleryIndex] || car.image}
+                alt={`${car.name} ${car.year} - Photo ${galleryIndex + 1}`}
+                fill
+                className="object-contain"
+                priority
+              />
+            </div>
+
+            {/* Right Navigation - Subtle and Elegant */}
+            {car.images.length > 1 && (
+              <Button
+                variant="ghost"
+                size="icon"
+                className="absolute right-6 text-white/80 hover:text-white hover:bg-white/10 rounded-full z-50 h-14 w-14 transition-all backdrop-blur-sm bg-black/20"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setGalleryIndex((prev) => (prev < car.images.length - 1 ? prev + 1 : 0))
+                }}
+              >
+                <ChevronRight className="h-7 w-7" />
+              </Button>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
+
