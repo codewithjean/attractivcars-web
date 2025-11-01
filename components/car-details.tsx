@@ -843,19 +843,19 @@ export function CarDetails({ carId }: CarDetailsProps) {
                       }
                       const percentage = (rating / 5) * 100
                       return (
-                        <div key={topic} className="space-y-2">
-                          <div className="flex items-center justify-between">
-                            <span className="text-sm sm:text-base font-medium text-gray-700 capitalize">
-                              {topicLabels[topic] || topic}
-                            </span>
-                            <span className="text-sm sm:text-base font-semibold text-gray-900">{rating}</span>
-                          </div>
-                          <div className="relative h-2 bg-gray-200 rounded-full overflow-hidden">
+                        <div key={topic} className="flex items-center gap-4">
+                          <span className="text-sm sm:text-base font-medium text-gray-700 capitalize flex-shrink-0 min-w-[120px] sm:min-w-[140px]">
+                            {topicLabels[topic] || topic}
+                          </span>
+                          <div className="flex-1 relative h-2 bg-gray-200 rounded-full overflow-hidden">
                             <div
                               className="h-full bg-purple-600 rounded-full transition-all duration-500"
                               style={{ width: `${percentage}%` }}
                             />
                           </div>
+                          <span className="text-sm sm:text-base font-semibold text-gray-900 flex-shrink-0 min-w-[40px] text-right">
+                            {rating}
+                          </span>
                         </div>
                       )
                     })}
@@ -865,6 +865,11 @@ export function CarDetails({ carId }: CarDetailsProps) {
                   </p>
                 </div>
               )}
+
+              {/* Commentaires Title */}
+              <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-4 sm:mb-5 mt-6 sm:mt-8">
+                Commentaires
+              </h3>
               
               <div className="space-y-6">
                 {car.reviews?.map((review: any, index: number) => (
