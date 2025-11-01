@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect, useRef } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -28,6 +28,9 @@ import {
   ChevronLeft,
   ChevronRight,
   X,
+  Menu,
+  UserCircle,
+  Sparkles,
 } from "lucide-react"
 
 // Sample car data - in production, this would come from an API
@@ -178,6 +181,15 @@ export function CarDetails({ carId }: CarDetailsProps) {
   const car = getCarData(carId)
   const [selectedImage, setSelectedImage] = useState(0)
   const [isFavorite, setIsFavorite] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
+  const [activeTab, setActiveTab] = useState("apercu")
+  
+  // Refs for scroll-to-section functionality
+  const overviewRef = useRef<HTMLDivElement>(null)
+  const featuresRef = useRef<HTMLDivElement>(null)
+  const reviewsRef = useRef<HTMLDivElement>(null)
+  const locationRef = useRef<HTMLDivElement>(null)
+
   // Default dates set to next week
   const nextWeek = new Date()
   nextWeek.setDate(nextWeek.getDate() + 7)
@@ -195,6 +207,67 @@ export function CarDetails({ carId }: CarDetailsProps) {
   const [isGalleryModalOpen, setIsGalleryModalOpen] = useState(false)
   const [galleryIndex, setGalleryIndex] = useState(0)
 
+  // Scroll detection
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY
+      setIsScrolled(scrollPosition > 100) // Change header after scrolling 100px
+
+      // Update active tab based on scroll position
+      const sections = [
+        { ref: overviewRef, id: "apercu", offset: 0 },
+        { ref: featuresRef, id: "caracteristiques", offset: 100 },
+        { ref: reviewsRef, id: "commentaires", offset: 100 },
+        { ref: locationRef, id: "emplacement", offset: 100 },
+      ]
+
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = sections[i]
+        if (section.ref.current) {
+          const rect = section.ref.current.getBoundingClientRect()
+          if (rect.top <= 150) {
+            setActiveTab(section.id)
+            break
+          }
+        }
+      }
+    }
+
+    window.addEventListener("scroll", handleScroll)
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
+
+  // Scroll to section function
+  const scrollToSection = (sectionId: string) => {
+    let ref: React.RefObject<HTMLDivElement> | null = null
+    switch (sectionId) {
+      case "apercu":
+        ref = overviewRef
+        break
+      case "caracteristiques":
+        ref = featuresRef
+        break
+      case "commentaires":
+        ref = reviewsRef
+        break
+      case "emplacement":
+        ref = locationRef
+        break
+    }
+
+    if (ref?.current) {
+      const offset = 80 // Header height offset
+      const elementPosition = ref.current.getBoundingClientRect().top
+      const offsetPosition = elementPosition + window.pageYOffset - offset
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth",
+      })
+      setActiveTab(sectionId)
+    }
+  }
+
   // Open gallery frame when clicking on main image or thumbnails
   const openGalleryFrame = () => {
     setIsGalleryFrameOpen(true)
@@ -210,29 +283,134 @@ export function CarDetails({ carId }: CarDetailsProps) {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Header with back button */}
-      <div className="sticky top-0 z-30 bg-white border-b">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
-          <div className="flex items-center gap-4 h-16">
-            <Link href="/">
-              <Button variant="ghost" size="icon" className="rounded-full">
-                <ArrowLeft className="h-5 w-5" />
+      {/* Top Bar - Turo Style (shown when not scrolled) */}
+      {!isScrolled && (
+        <div className="sticky top-0 z-30 bg-white border-b">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+            <div className="flex items-center gap-4 h-16">
+              {/* Logo - Turo style (black tag shape) */}
+              <Link href="/" className="flex items-center">
+                <div className="relative bg-black text-white px-3 py-2 flex items-center pr-6">
+                  <span className="text-xs sm:text-sm font-bold tracking-tight">DRIVESHARE</span>
+                  <div className="absolute right-0 top-0 bottom-0 w-4 bg-black transform skew-x-[20deg] translate-x-2"></div>
+                </div>
+              </Link>
+              
+              <div className="flex-1" />
+              
+              {/* En vente button */}
+              <Button
+                variant="outline"
+                size="sm"
+                className="rounded-lg border-gray-300 hover:bg-gray-50"
+              >
+                <Sparkles className="h-4 w-4 mr-2" />
+                En vente
               </Button>
-            </Link>
-            <div className="flex-1" />
-            <Button
-              variant="ghost"
-              size="sm"
-              className="rounded-full"
-              onClick={() => setIsFavorite(!isFavorite)}
-            >
-              <Heart
-                className={`h-5 w-5 ${isFavorite ? "fill-red-500 text-red-500" : ""}`}
-              />
-            </Button>
+              
+              {/* Menu icon */}
+              <Button
+                variant="ghost"
+                size="icon"
+                className="rounded-full"
+              >
+                <Menu className="h-5 w-5" />
+              </Button>
+              
+              {/* Profile icon */}
+              <Button
+                variant="ghost"
+                size="icon"
+                className="rounded-full"
+              >
+                <UserCircle className="h-5 w-5" />
+              </Button>
+            </div>
           </div>
         </div>
-      </div>
+      )}
+
+      {/* Scrolled Header - With tabs, pricing, and continue button */}
+      {isScrolled && (
+        <div className="fixed top-0 left-0 right-0 z-30 bg-white border-b shadow-sm">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+            <div className="flex items-center gap-3 sm:gap-4 h-16">
+              {/* Logo */}
+              <Link href="/" className="flex items-center flex-shrink-0">
+                <div className="relative bg-black text-white px-3 py-2 flex items-center">
+                  <span className="text-xs sm:text-sm font-bold tracking-tight">DRIVESHARE</span>
+                  <div className="absolute right-0 top-0 bottom-0 w-3 bg-black transform skew-x-12 translate-x-2"></div>
+                </div>
+              </Link>
+              
+              {/* Navigation Tabs */}
+              <div className="hidden md:flex items-center gap-4 lg:gap-6 flex-1 overflow-x-auto">
+                <button
+                  onClick={() => scrollToSection("apercu")}
+                  className={`text-xs sm:text-sm font-medium uppercase tracking-wide transition-colors pb-1 border-b-2 whitespace-nowrap ${
+                    activeTab === "apercu"
+                      ? "text-purple-600 border-purple-600"
+                      : "text-gray-600 border-transparent hover:text-gray-900"
+                  }`}
+                >
+                  Aperçu
+                </button>
+                <button
+                  onClick={() => scrollToSection("caracteristiques")}
+                  className={`text-xs sm:text-sm font-medium uppercase tracking-wide transition-colors pb-1 border-b-2 whitespace-nowrap ${
+                    activeTab === "caracteristiques"
+                      ? "text-purple-600 border-purple-600"
+                      : "text-gray-600 border-transparent hover:text-gray-900"
+                  }`}
+                >
+                  Caractéristiques
+                </button>
+                <button
+                  onClick={() => scrollToSection("commentaires")}
+                  className={`text-xs sm:text-sm font-medium uppercase tracking-wide transition-colors pb-1 border-b-2 whitespace-nowrap ${
+                    activeTab === "commentaires"
+                      ? "text-purple-600 border-purple-600"
+                      : "text-gray-600 border-transparent hover:text-gray-900"
+                  }`}
+                >
+                  Commentaires
+                </button>
+                <button
+                  onClick={() => scrollToSection("emplacement")}
+                  className={`text-xs sm:text-sm font-medium uppercase tracking-wide transition-colors pb-1 border-b-2 whitespace-nowrap ${
+                    activeTab === "emplacement"
+                      ? "text-purple-600 border-purple-600"
+                      : "text-gray-600 border-transparent hover:text-gray-900"
+                  }`}
+                >
+                  Emplacement
+                </button>
+              </div>
+              
+              {/* Pricing Information - Hidden on mobile, shown on larger screens */}
+              <div className="hidden lg:flex flex-col items-end mr-4">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-sm line-through text-gray-400">
+                    {car.originalPrice.toLocaleString()} FCFA
+                  </span>
+                  <span className="text-base font-bold text-gray-900 underline">
+                    {car.currentPrice.toLocaleString()} FCFA total
+                  </span>
+                </div>
+                <p className="text-xs text-gray-600">Avant taxes</p>
+              </div>
+              
+              {/* Continue Button */}
+              <Button className="bg-purple-600 hover:bg-purple-700 text-white rounded-lg px-4 sm:px-6 text-sm sm:text-base whitespace-nowrap flex-shrink-0">
+                Continuer
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Spacer for fixed header when scrolled */}
+      {isScrolled && <div className="h-16" />}
 
       <div className="container mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-12">
         {/* Image Gallery - Mobile First */}
@@ -342,8 +520,8 @@ export function CarDetails({ carId }: CarDetailsProps) {
         <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-6 sm:gap-8 mb-8 sm:mb-12">
           {/* Left Column - Car Details */}
           <div className="space-y-6 sm:space-y-8">
-            {/* Car Title & Basic Info */}
-            <div>
+            {/* Car Title & Basic Info - Overview Section */}
+            <div ref={overviewRef}>
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
                 {car.name} {car.year}
               </h1>
@@ -393,8 +571,8 @@ export function CarDetails({ carId }: CarDetailsProps) {
 
             <Separator />
 
-            {/* Vehicle features */}
-            <div>
+            {/* Vehicle features - Features Section */}
+            <div ref={featuresRef}>
               <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-3 sm:mb-4">
                 Caractéristiques du véhicule
               </h2>
@@ -547,7 +725,7 @@ export function CarDetails({ carId }: CarDetailsProps) {
             <Separator />
 
             {/* Ratings and Reviews Section */}
-            <div>
+            <div ref={reviewsRef}>
               <div className="flex items-center justify-between mb-4 sm:mb-6">
                 <div>
                   <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-2">
@@ -673,7 +851,7 @@ export function CarDetails({ carId }: CarDetailsProps) {
             <Separator />
 
             {/* Google Maps for Pickup Location */}
-            <div>
+            <div ref={locationRef}>
               <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-4 sm:mb-6">
                 Lieu de prise en charge
               </h2>
