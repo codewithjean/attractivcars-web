@@ -214,7 +214,7 @@ export function CarDetails({ carId }: CarDetailsProps) {
         <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-2 mb-6 sm:mb-8 mt-4 sm:mt-6 items-start">
           {/* Main Image - Height matches combined height of 2 thumbnails + gap */}
           <div 
-            className="relative rounded-xl lg:rounded-tl-xl lg:rounded-bl-xl lg:rounded-tr-none lg:rounded-br-none overflow-hidden bg-gray-100 cursor-pointer hover:opacity-95 transition-opacity" 
+            className="relative rounded-xl lg:rounded-tl-xl lg:rounded-bl-xl lg:rounded-tr-none lg:rounded-br-none overflow-hidden bg-gray-100 cursor-pointer hover:opacity-95 transition-opacity group" 
             style={{
               aspectRatio: '16/10'
             }}
@@ -236,6 +236,13 @@ export function CarDetails({ carId }: CarDetailsProps) {
               className="object-cover"
               priority
             />
+            {/* "Voir photos" overlay for mobile - only shows when thumbnails are hidden - positioned on bottom-right */}
+            <div className="lg:hidden absolute bottom-3 right-3 pointer-events-none">
+              <div className="bg-white/90 hover:bg-white text-gray-900 px-3 sm:px-4 py-2 rounded-lg flex items-center gap-2 pointer-events-auto shadow-md">
+                <Camera className="h-4 w-4" />
+                <span className="text-sm font-medium">Voir {car.images.length} photos</span>
+              </div>
+            </div>
           </div>
 
           {/* Thumbnail Gallery - Hidden on mobile, shown on lg+ */}

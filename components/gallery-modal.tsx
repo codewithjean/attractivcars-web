@@ -181,7 +181,7 @@ export function GalleryModal({
 
               {/* Main Image Container */}
               <div
-                className="relative flex-1 flex items-center justify-center bg-gray-50 min-h-0 w-full overflow-y-auto"
+                className="relative flex-1 flex items-start sm:items-center justify-center bg-gray-50 min-h-0 w-full overflow-y-auto"
                 onTouchStart={onTouchStart}
                 onTouchMove={onTouchMove}
                 onTouchEnd={onTouchEnd}
@@ -191,7 +191,7 @@ export function GalleryModal({
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="absolute left-2 sm:left-4 md:left-6 z-10 rounded-full bg-white/90 hover:bg-white shadow-lg border border-gray-200 text-gray-700 h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 transition-all"
+                    className="absolute left-2 sm:left-4 md:left-6 top-1/2 sm:top-1/2 -translate-y-1/2 z-10 rounded-full bg-white/90 hover:bg-white shadow-lg border border-gray-200 text-gray-700 h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 transition-all"
                     onClick={(e) => {
                       e.stopPropagation()
                       goToPrevious()
@@ -202,8 +202,8 @@ export function GalleryModal({
                   </Button>
                 )}
 
-                {/* Image Container with Touch Support - With Side Margins */}
-                <div className="relative w-full h-full flex items-center justify-center px-3 sm:px-4 md:px-6 py-4">
+                {/* Image Container with Touch Support - With Side Margins - Top aligned on mobile */}
+                <div className="relative w-full h-full flex items-start sm:items-center justify-center px-3 sm:px-4 md:px-6 py-4">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={currentIndex}
@@ -211,7 +211,7 @@ export function GalleryModal({
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.98 }}
                       transition={{ duration: 0.25, ease: "easeOut" }}
-                      className="relative w-full h-full flex items-center justify-center"
+                      className="relative w-full h-full flex items-start sm:items-center justify-center"
                     >
                       <Image
                         src={currentImage}
@@ -230,7 +230,7 @@ export function GalleryModal({
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="absolute right-2 sm:right-4 md:right-6 z-10 rounded-full bg-white/90 hover:bg-white shadow-lg border border-gray-200 text-gray-700 h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 transition-all"
+                    className="absolute right-2 sm:right-4 md:right-6 top-1/2 sm:top-1/2 -translate-y-1/2 z-10 rounded-full bg-white/90 hover:bg-white shadow-lg border border-gray-200 text-gray-700 h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 transition-all"
                     onClick={(e) => {
                       e.stopPropagation()
                       goToNext()
