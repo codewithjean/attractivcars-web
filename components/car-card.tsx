@@ -74,12 +74,12 @@ export function CarCard({
         <div className="flex items-center gap-3 text-xs text-gray-600 dark:text-gray-400">
           <div className="flex items-center gap-1">
             <Users className="h-3 w-3" />
-            <span>{passengers} seats</span>
+            <span>{passengers} places</span>
           </div>
           <div className="w-1 h-1 bg-gray-400 rounded-full" />
-          <span className="capitalize">{transmission}</span>
+          <span className="capitalize">{transmission === 'Automatic' ? 'Automatique' : transmission === 'CVT' ? 'CVT' : transmission}</span>
           <div className="w-1 h-1 bg-gray-400 rounded-full" />
-          <span className="capitalize">{fuel}</span>
+          <span className="capitalize">{fuel === 'Gasoline' ? 'Essence' : fuel === 'Diesel' ? 'Diesel' : fuel === 'Electric' ? 'Électrique' : fuel}</span>
         </div>
 
         {/* Pricing section */}
@@ -88,14 +88,14 @@ export function CarCard({
             <span className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
               {price.toLocaleString()} FCFA
             </span>
-            <span className="text-sm text-gray-600 dark:text-gray-400">/day</span>
+            <span className="text-sm text-gray-600 dark:text-gray-400">/jour</span>
           </div>
           
           {/* 2+ days pricing */}
           <div className="flex items-center justify-between bg-green-50 dark:bg-green-900/20 rounded-lg p-2">
             <div className="flex items-center gap-1">
               <Calendar className="h-3 w-3 text-green-600 dark:text-green-400" />
-              <span className="text-xs font-medium text-green-700 dark:text-green-300">2+ days</span>
+              <span className="text-xs font-medium text-green-700 dark:text-green-300">2+ jours</span>
             </div>
             <span className="text-sm font-bold text-green-700 dark:text-green-300">
               {price2Plus.toLocaleString()} FCFA
@@ -106,11 +106,11 @@ export function CarCard({
         {/* Trips count */}
         <div className="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-gray-800">
           <span className="text-xs text-gray-500 dark:text-gray-400">
-            {trips} trips completed
+            {trips} voyage{trips > 1 ? 's' : ''} complété{trips !== 1 ? 's' : ''}
           </span>
           <div className="flex items-center gap-1">
             <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-            <span className="text-xs font-medium text-green-600 dark:text-green-400">Available</span>
+            <span className="text-xs font-medium text-green-600 dark:text-green-400">Disponible</span>
           </div>
         </div>
       </CardContent>

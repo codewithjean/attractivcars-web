@@ -261,11 +261,11 @@ export function HeroSearch() {
               <div className="flex items-center gap-2 flex-shrink-0">
                 <Button 
                   variant="ghost" 
-                  size="sm" 
-                  className="text-gray-700 hover:bg-gradient-to-r hover:from-blue-500 hover:to-purple-600 hover:text-white transition-all duration-300 rounded-xl p-2 flex items-center gap-1.5 shadow-sm hover:shadow-lg backdrop-blur-sm"
+                  size="default" 
+                  className="text-gray-700 hover:bg-gradient-to-r hover:from-blue-500 hover:to-purple-600 hover:text-white transition-all duration-300 rounded-xl p-3 sm:p-3.5 flex items-center gap-2 sm:gap-2.5 shadow-sm hover:shadow-lg backdrop-blur-sm"
                 >
-                  <Menu className="h-4 w-4 sm:h-5 sm:w-5" />
-                  <UserCircle className="h-4 w-4 sm:h-5 sm:w-5" />
+                  <Menu className="h-6 w-6 sm:h-7 sm:w-7" />
+                  <UserCircle className="h-6 w-6 sm:h-7 sm:w-7" />
                 </Button>
               </div>
             </div>

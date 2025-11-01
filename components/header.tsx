@@ -52,10 +52,10 @@ export function Header() {
           {/* En vente button with modern styling */}
           <Button 
             variant="outline" 
-            size="sm" 
-            className="border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-500 hover:to-purple-600 hover:text-white hover:border-transparent transition-all duration-300 rounded-xl sm:rounded-2xl px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-medium shadow-sm hover:shadow-lg backdrop-blur-sm"
+            size="default" 
+            className="border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-500 hover:to-purple-600 hover:text-white hover:border-transparent transition-all duration-300 rounded-xl sm:rounded-2xl px-4 sm:px-6 py-3 sm:py-3.5 text-sm sm:text-base font-medium shadow-sm hover:shadow-lg backdrop-blur-sm"
           >
-            <Handshake className="h-3.5 w-3.5 sm:h-4 sm:w-4 mr-1.5 sm:mr-2" />
+            <Handshake className="h-4 w-4 sm:h-5 sm:w-5 mr-2 sm:mr-2.5" />
             <span className="hidden sm:inline">En vente</span>
             <span className="sm:hidden">Vente</span>
           </Button>
@@ -65,11 +65,11 @@ export function Header() {
             <Button 
               onClick={toggleMenu}
               variant="ghost" 
-              size="sm" 
-              className="text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-500 hover:to-purple-600 hover:text-white transition-all duration-300 rounded-xl sm:rounded-2xl p-2 sm:p-2.5 flex items-center gap-1.5 sm:gap-2 shadow-sm hover:shadow-lg backdrop-blur-sm"
+              size="default" 
+              className="text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-500 hover:to-purple-600 hover:text-white transition-all duration-300 rounded-xl sm:rounded-2xl p-3 sm:p-3.5 flex items-center gap-2 sm:gap-2.5 shadow-sm hover:shadow-lg backdrop-blur-sm"
             >
-              <Menu className="h-5 w-5 sm:h-6 sm:w-6" />
-              <UserCircle className="h-5 w-5 sm:h-6 sm:w-6" />
+              <Menu className="h-6 w-6 sm:h-7 sm:w-7" />
+              <UserCircle className="h-6 w-6 sm:h-7 sm:w-7" />
             </Button>
             
             {/* Dropdown Menu - Modern styling */}

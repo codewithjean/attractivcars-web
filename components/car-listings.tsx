@@ -165,10 +165,10 @@ export function CarListings() {
         <div className="flex items-center justify-between mb-6 sm:mb-8">
           <div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-2">
-              Flotte Premium
+              Flotte Eco+
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
-              Nos véhicules les mieux notés pour votre confort et votre style
+              Modèles à très faible consommation, fiables et abordables.
             </p>
           </div>
           <div className="flex gap-2">
@@ -191,10 +191,10 @@ export function CarListings() {
         <div className="flex items-center justify-between mb-6 sm:mb-8">
           <div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-2">
-              Flotte Économique
+              Flotte Confort+
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
-              Options abordables et fiables pour les déplacements quotidiens
+              SUV ou berlines spacieuses, sièges confortables, climatisation premium.
             </p>
           </div>
           <div className="flex gap-2">
@@ -208,6 +208,32 @@ export function CarListings() {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
           {affordableCars.map((car) => (
+            <CarCard key={car.id} {...car} />
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <div className="flex items-center justify-between mb-6 sm:mb-8">
+          <div>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-2">
+              Flotte Prestige+
+            </h2>
+            <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
+              Véhicules haut de gamme américains, finition premium, confort maximal.
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <Button variant="outline" size="icon" className="h-10 w-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800">
+              <ChevronLeft className="h-4 w-4" />
+            </Button>
+            <Button variant="outline" size="icon" className="h-10 w-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800">
+              <ChevronRight className="h-4 w-4" />
+            </Button>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          {featuredCars.map((car) => (
             <CarCard key={car.id} {...car} />
           ))}
         </div>
