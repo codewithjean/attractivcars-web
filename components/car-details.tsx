@@ -5,6 +5,14 @@ import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
+import { Switch } from "@/components/ui/switch"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { GalleryModal } from "@/components/gallery-modal"
 import { GalleryFrameModal } from "@/components/gallery-frame-modal"
 import { Footer } from "@/components/footer"
@@ -228,6 +236,30 @@ export function CarDetails({ carId }: CarDetailsProps) {
   const [tripStartTime, setTripStartTime] = useState("10:00")
   const [tripEndDate, setTripEndDate] = useState(formatDate(endDate))
   const [tripEndTime, setTripEndTime] = useState("10:00")
+  const [pickupLocation, setPickupLocation] = useState(car.location)
+  const [returnLocation, setReturnLocation] = useState(car.location)
+  const [isReturnSameAsPickup, setIsReturnSameAsPickup] = useState(true)
+  const [zone, setZone] = useState("abidjan")
+  const [option, setOption] = useState("sans-chauffeur")
+  const [pickupDelivery, setPickupDelivery] = useState(false)
+  const [returnPickup, setReturnPickup] = useState(false)
+
+  // Calculate number of days
+  const calculateDays = () => {
+    const start = new Date(tripStartDate)
+    const end = new Date(tripEndDate)
+    const diffTime = Math.abs(end.getTime() - start.getTime())
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
+    return diffDays || 1
+  }
+
+  const rentalDays = calculateDays()
+  const pricePerDay = car.currentPrice
+  const baseTotal = pricePerDay * rentalDays
+  const deliveryFee = pickupDelivery ? 5000 : 0
+  const pickupFee = returnPickup ? 5000 : 0
+  const total = baseTotal + deliveryFee + pickupFee
+  const savings = (car.originalPrice - car.currentPrice) * rentalDays
 
   const displayedImages = car.images.slice(0, 3)
   const [isGalleryFrameOpen, setIsGalleryFrameOpen] = useState(false)
@@ -1007,16 +1039,13 @@ export function CarDetails({ carId }: CarDetailsProps) {
               <div>
                 <div className="flex items-baseline gap-2 mb-1">
                   <span className="text-xl sm:text-2xl line-through text-gray-400">
-                    ${car.originalPrice}
+                    {car.originalPrice.toLocaleString()} FCFA
                   </span>
                   <span className="text-2xl sm:text-3xl font-bold text-gray-900">
-                    ${car.currentPrice} total
+                    {car.currentPrice.toLocaleString()} FCFA total
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm text-gray-600 mb-1">Before taxes</p>
-                <p className="text-xs sm:text-sm text-green-600 font-medium">
-                  {car.distanceIncluded} miles
-                </p>
+                <p className="text-xs sm:text-sm text-gray-600 mb-1">Avant taxes</p>
               </div>
 
               <Separator />
@@ -1065,11 +1094,45 @@ export function CarDetails({ carId }: CarDetailsProps) {
                   </div>
                   <div>
                     <label className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1.5 sm:mb-2 block">
-                      Lieu de prise et retour
+                      Zone
+                    </label>
+                    <Select value={zone} onValueChange={setZone}>
+                      <SelectTrigger className="w-full">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="abidjan">Abidjan</SelectItem>
+                        <SelectItem value="interieur">Intérieur</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <label className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1.5 sm:mb-2 block">
+                      Option
+                    </label>
+                    <Select value={option} onValueChange={setOption}>
+                      <SelectTrigger className="w-full">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="avec-chauffeur">Avec chauffeur</SelectItem>
+                        <SelectItem value="sans-chauffeur">Sans Chauffeur</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <label className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1.5 sm:mb-2 block">
+                      Lieu de prise
                     </label>
                     <div className="flex items-center gap-2 px-3 py-2 border rounded-lg">
                       <MapPin className="h-4 w-4 text-gray-500 flex-shrink-0" />
-                      <span className="text-xs sm:text-sm text-gray-900 truncate">{car.location}</span>
+                      <input
+                        type="text"
+                        value={pickupLocation}
+                        onChange={(e) => setPickupLocation(e.target.value)}
+                        className="flex-1 text-xs sm:text-sm text-gray-900 bg-transparent border-0 focus:outline-none"
+                        placeholder="Entrez l'adresse"
+                      />
                       <Button
                         variant="ghost"
                         size="icon"
@@ -1078,20 +1141,122 @@ export function CarDetails({ carId }: CarDetailsProps) {
                         <Settings className="h-4 w-4" />
                       </Button>
                     </div>
+                    <div className="flex items-center gap-2 mt-2">
+                      <Switch
+                        checked={pickupDelivery}
+                        onCheckedChange={setPickupDelivery}
+                        id="pickup-delivery"
+                      />
+                      <label htmlFor="pickup-delivery" className="text-xs text-gray-600 cursor-pointer">
+                        Livraison (5,000 FCFA)
+                      </label>
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-between mb-1.5 sm:mb-2">
+                      <label className="text-xs font-medium text-gray-500 uppercase tracking-wide block">
+                        Lieu de retour
+                      </label>
+                      <div className="flex items-center gap-2">
+                        <Switch
+                          checked={isReturnSameAsPickup}
+                          onCheckedChange={(checked) => {
+                            setIsReturnSameAsPickup(checked)
+                            if (checked) {
+                              setReturnLocation(pickupLocation)
+                            }
+                          }}
+                          id="same-return"
+                        />
+                        <label htmlFor="same-return" className="text-xs text-gray-600 cursor-pointer">
+                          Même que lieu de prise
+                        </label>
+                      </div>
+                    </div>
+                    {!isReturnSameAsPickup && (
+                      <div className="flex items-center gap-2 px-3 py-2 border rounded-lg mb-2">
+                        <MapPin className="h-4 w-4 text-gray-500 flex-shrink-0" />
+                        <input
+                          type="text"
+                          value={returnLocation}
+                          onChange={(e) => setReturnLocation(e.target.value)}
+                          className="flex-1 text-xs sm:text-sm text-gray-900 bg-transparent border-0 focus:outline-none"
+                          placeholder="Entrez l'adresse"
+                        />
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-6 w-6 ml-auto flex-shrink-0"
+                        >
+                          <Settings className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    )}
+                    <div className="flex items-center gap-2">
+                      <Switch
+                        checked={returnPickup}
+                        onCheckedChange={setReturnPickup}
+                        id="return-pickup"
+                      />
+                      <label htmlFor="return-pickup" className="text-xs text-gray-600 cursor-pointer">
+                        Récupération (5,000 FCFA)
+                      </label>
+                    </div>
                   </div>
                 </div>
               </div>
 
               <Separator />
 
-              {/* Trip Savings */}
+              {/* Booking Summary */}
               <div>
-                <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-2">Économies</h3>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Réduction 3+ jours</span>
-                  <span className="font-semibold text-gray-900">
-                    {(car.originalPrice - car.currentPrice).toLocaleString()} FCFA
-                  </span>
+                <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-3 sm:mb-4">Résumé de la location</h3>
+                <div className="space-y-3 sm:space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-600">
+                      {rentalDays} jour{rentalDays > 1 ? 's' : ''} de location
+                    </span>
+                    <span className="text-sm font-medium text-gray-900">
+                      {pricePerDay.toLocaleString()} FCFA/jour
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-600">Total location</span>
+                    <span className="text-sm font-semibold text-gray-900">
+                      {baseTotal.toLocaleString()} FCFA
+                    </span>
+                  </div>
+                  {pickupDelivery && (
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Lieu de prise (livraison)</span>
+                      <span className="text-sm font-medium text-gray-900">
+                        5,000 FCFA
+                      </span>
+                    </div>
+                  )}
+                  {returnPickup && (
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Lieu de retour (récupération)</span>
+                      <span className="text-sm font-medium text-gray-900">
+                        5,000 FCFA
+                      </span>
+                    </div>
+                  )}
+                  <Separator />
+                  <div className="flex items-center justify-between">
+                    <span className="text-base font-semibold text-gray-900">Total</span>
+                    <span className="text-base font-bold text-gray-900">
+                      {total.toLocaleString()} FCFA
+                    </span>
+                  </div>
+                  {savings > 0 && (
+                    <div className="flex items-center justify-between bg-green-50 dark:bg-green-900/20 rounded-lg p-2">
+                      <span className="text-sm text-green-700 dark:text-green-300 font-medium">Économies</span>
+                      <span className="text-sm font-bold text-green-700 dark:text-green-300">
+                        {savings.toLocaleString()} FCFA
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
 
