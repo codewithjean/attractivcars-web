@@ -84,6 +84,8 @@ const getCarData = (id: string) => {
     name: "Honda Ridgeline",
     year: 2025,
     trim: "RTL",
+    flotte: "Flotte Eco+",
+    vehicleType: "Petite SUV",
     rating: 5.0,
     trips: 8,
     originalPrice: 325,
@@ -94,13 +96,26 @@ const getCarData = (id: string) => {
     mpg: 21,
     transmission: "Automatic transmission",
     location: "Abidjan, Côte d'Ivoire",
-    host: {
-      name: "NCY",
-      rating: 4.9,
-      trips: 690,
-      joinedDate: "Jun 2024",
-      avatar: "/placeholder.jpg",
-    },
+    reviews: [
+      {
+        name: "Marie K.",
+        rating: 5,
+        date: "Il y a 2 semaines",
+        comment: "Excellent véhicule, très propre et en parfait état. Le processus de location était simple et rapide."
+      },
+      {
+        name: "Jean B.",
+        rating: 4,
+        date: "Il y a 1 mois",
+        comment: "Bonne expérience globale. La voiture était fiable pour notre voyage."
+      },
+      {
+        name: "Sophie D.",
+        rating: 5,
+        date: "Il y a 3 semaines",
+        comment: "Service impeccable et véhicule impeccablement entretenu. Je recommande vivement!"
+      }
+    ],
     safetyFeatures: [
       "Adaptive cruise control",
       "All-wheel drive",
@@ -135,7 +150,9 @@ const getCarData = (id: string) => {
     ...carData,
     id: id,
     location: carData.location || defaultCar.location,
-    host: defaultCar.host,
+    flotte: carData.flotte || defaultCar.flotte,
+    vehicleType: carData.vehicleType || defaultCar.vehicleType,
+    reviews: defaultCar.reviews,
     safetyFeatures: defaultCar.safetyFeatures,
     deviceConnectivity: defaultCar.deviceConnectivity,
     totalFeatures: defaultCar.totalFeatures,
@@ -327,66 +344,49 @@ export function CarDetails({ carId }: CarDetailsProps) {
           <div className="space-y-6 sm:space-y-8">
             {/* Car Title & Basic Info */}
             <div>
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-1">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
                 {car.name} {car.year}
               </h1>
-              <p className="text-base sm:text-lg text-gray-600 mb-3 sm:mb-4">{car.trim}</p>
+              
+              {/* Flotte and Vehicle Type Tags */}
+              <div className="flex flex-wrap items-center gap-2 mb-4 sm:mb-6">
+                {car.flotte && (
+                  <span className="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-purple-100 text-purple-700">
+                    {car.flotte}
+                  </span>
+                )}
+                {car.vehicleType && (
+                  <span className="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-blue-100 text-blue-700">
+                    {car.vehicleType}
+                  </span>
+                )}
+              </div>
+
               <div className="flex items-center gap-2 mb-4 sm:mb-6">
                 <div className="flex items-center gap-1">
                   <Star className="h-4 w-4 sm:h-5 sm:w-5 fill-yellow-400 text-yellow-400" />
                   <span className="text-sm sm:text-base font-semibold text-gray-900">{car.rating}</span>
                 </div>
-                <span className="text-xs sm:text-sm text-gray-600">({car.trips} voyage{car.trips > 1 ? 's' : ''})</span>
+                <span className="text-xs sm:text-sm text-gray-600">({car.trips} location{car.trips > 1 ? 's' : ''})</span>
               </div>
 
               {/* Key Features */}
               <div className="flex flex-wrap items-center gap-3 sm:gap-4 md:gap-6 text-xs sm:text-sm text-gray-700">
-                <div className="flex items-center gap-1.5 sm:gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2 bg-gray-100 rounded-lg px-3 py-2">
                   <Users className="h-4 w-4 sm:h-5 sm:w-5 text-gray-500 flex-shrink-0" />
                   <span>{car.passengers} places</span>
                 </div>
-                <div className="flex items-center gap-1.5 sm:gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2 bg-gray-100 rounded-lg px-3 py-2">
                   <Fuel className="h-4 w-4 sm:h-5 sm:w-5 text-gray-500 flex-shrink-0" />
                   <span className="truncate">{car.fuelType}</span>
                 </div>
-                <div className="flex items-center gap-1.5 sm:gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2 bg-gray-100 rounded-lg px-3 py-2">
                   <Gauge className="h-4 w-4 sm:h-5 sm:w-5 text-gray-500 flex-shrink-0" />
                   <span>{car.mpg} MPG</span>
                 </div>
-                <div className="flex items-center gap-1.5 sm:gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2 bg-gray-100 rounded-lg px-3 py-2">
                   <Settings className="h-4 w-4 sm:h-5 sm:w-5 text-gray-500 flex-shrink-0" />
                   <span className="truncate">{car.transmission}</span>
-                </div>
-              </div>
-            </div>
-
-            <Separator />
-
-            {/* Hosted by */}
-            <div>
-              <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-3 sm:mb-4">
-                Hébergé par
-              </h2>
-              <div className="flex items-center gap-3 sm:gap-4">
-                <div className="relative h-12 w-12 sm:h-16 sm:w-16 rounded-full overflow-hidden bg-gray-200 flex-shrink-0">
-                  <Image
-                    src={car.host.avatar}
-                    alt={car.host.name}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <h3 className="font-semibold text-gray-900">{car.host.name}</h3>
-                    <div className="flex items-center gap-1">
-                      <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                      <span className="text-sm font-medium">{car.host.rating}</span>
-                    </div>
-                  </div>
-                  <p className="text-sm text-gray-600">
-                    {car.host.trips} voyage{car.host.trips > 1 ? 's' : ''} - Inscrit en {car.host.joinedDate}
-                  </p>
                 </div>
               </div>
             </div>
@@ -526,7 +526,7 @@ export function CarDetails({ carId }: CarDetailsProps) {
                 <Info className="h-4 w-4 text-gray-500" />
               </div>
               <p className="text-sm text-gray-600 mb-4">
-                Ajoutez des extras optionnels à votre voyage lors du paiement
+                Ajoutez des extras optionnels à votre location lors du paiement
               </p>
               <div className="border rounded-xl p-4 hover:border-gray-400 transition-colors">
                 <div className="flex items-start justify-between">
@@ -542,6 +542,155 @@ export function CarDetails({ carId }: CarDetailsProps) {
                   </div>
                 </div>
               </div>
+            </div>
+
+            <Separator />
+
+            {/* Ratings and Reviews Section */}
+            <div>
+              <div className="flex items-center justify-between mb-4 sm:mb-6">
+                <div>
+                  <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-2">
+                    Évaluations et commentaires
+                  </h2>
+                  <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1">
+                      <Star className="h-5 w-5 fill-yellow-400 text-yellow-400" />
+                      <span className="text-lg font-bold text-gray-900">{car.rating}</span>
+                    </div>
+                    <span className="text-sm text-gray-600">
+                      ({car.reviews?.length || 0} évaluation{car.reviews && car.reviews.length > 1 ? 's' : ''})
+                    </span>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="space-y-6">
+                {car.reviews?.map((review: any, index: number) => (
+                  <div key={index} className="border-b border-gray-200 pb-6 last:border-b-0 last:pb-0">
+                    <div className="flex items-start justify-between mb-2">
+                      <div>
+                        <h4 className="font-semibold text-gray-900 mb-1">{review.name}</h4>
+                        <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-0.5">
+                            {[...Array(5)].map((_, i) => (
+                              <Star
+                                key={i}
+                                className={`h-4 w-4 ${
+                                  i < review.rating
+                                    ? "fill-yellow-400 text-yellow-400"
+                                    : "text-gray-300"
+                                }`}
+                              />
+                            ))}
+                          </div>
+                          <span className="text-xs text-gray-500">{review.date}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <p className="text-sm text-gray-700 leading-relaxed">{review.comment}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <Separator />
+
+            {/* Rules of the Road Section */}
+            <div>
+              <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-4 sm:mb-6">
+                Règles de conduite
+              </h2>
+              <div className="space-y-4">
+                <div className="border-l-4 border-blue-500 pl-4">
+                  <h3 className="font-semibold text-gray-900 mb-2">Règles générales</h3>
+                  <ul className="space-y-2 text-sm text-gray-700">
+                    <li className="flex items-start gap-2">
+                      <span className="text-blue-500 mt-1">•</span>
+                      <span>Respecter toutes les lois et réglementations routières en vigueur en Côte d'Ivoire</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-blue-500 mt-1">•</span>
+                      <span>Conduire prudemment et respecter les limites de vitesse</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-blue-500 mt-1">•</span>
+                      <span>Respecter les panneaux de signalisation et les règles de priorité</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-blue-500 mt-1">•</span>
+                      <span>Ne pas conduire sous l'influence de l'alcool ou de drogues</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-blue-500 mt-1">•</span>
+                      <span>Port de la ceinture de sécurité obligatoire pour tous les occupants</span>
+                    </li>
+                  </ul>
+                </div>
+                
+                <div className="border-l-4 border-red-500 pl-4">
+                  <h3 className="font-semibold text-gray-900 mb-2">Interdictions</h3>
+                  <ul className="space-y-2 text-sm text-gray-700">
+                    <li className="flex items-start gap-2">
+                      <span className="text-red-500 mt-1">•</span>
+                      <span>Interdiction de fumer dans le véhicule</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-red-500 mt-1">•</span>
+                      <span>Interdiction de transporter des animaux sans autorisation préalable</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-red-500 mt-1">•</span>
+                      <span>Interdiction de faire du remorquage sans autorisation</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-red-500 mt-1">•</span>
+                      <span>Interdiction d'utiliser le véhicule pour des activités illégales</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="border-l-4 border-green-500 pl-4">
+                  <h3 className="font-semibold text-gray-900 mb-2">Responsabilités</h3>
+                  <ul className="space-y-2 text-sm text-gray-700">
+                    <li className="flex items-start gap-2">
+                      <span className="text-green-500 mt-1">•</span>
+                      <span>Le locataire est responsable de toutes les contraventions et amendes reçues pendant la période de location</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-green-500 mt-1">•</span>
+                      <span>Signaler immédiatement tout accident ou dommage au véhicule</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-green-500 mt-1">•</span>
+                      <span>Maintenir le véhicule propre et en bon état pendant toute la durée de la location</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <Separator />
+
+            {/* Google Maps for Pickup Location */}
+            <div>
+              <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-4 sm:mb-6">
+                Lieu de prise en charge
+              </h2>
+              <div className="rounded-xl overflow-hidden border border-gray-200 bg-gray-100" style={{ height: '400px' }}>
+                <iframe
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  loading="lazy"
+                  allowFullScreen
+                  referrerPolicy="no-referrer-when-downgrade"
+                  src={`https://www.google.com/maps/embed/v1/place?key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || 'YOUR_API_KEY'}&q=${encodeURIComponent(car.location)}`}
+                />
+              </div>
+              <p className="text-sm text-gray-600 mt-3">
+                L'emplacement exact sera confirmé après la réservation
+              </p>
             </div>
           </div>
 
@@ -568,11 +717,11 @@ export function CarDetails({ carId }: CarDetailsProps) {
 
               {/* Your trip */}
               <div>
-                <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-3 sm:mb-4">Votre voyage</h3>
+                <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-3 sm:mb-4">Votre location</h3>
                 <div className="space-y-3 sm:space-y-4">
                   <div>
                     <label className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1.5 sm:mb-2 block">
-                      Début du voyage
+                      Début de la location
                     </label>
                     <div className="flex flex-col sm:flex-row gap-2">
                       <input
@@ -591,7 +740,7 @@ export function CarDetails({ carId }: CarDetailsProps) {
                   </div>
                   <div>
                     <label className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1.5 sm:mb-2 block">
-                      Fin du voyage
+                      Fin de la location
                     </label>
                     <div className="flex flex-col sm:flex-row gap-2">
                       <input
