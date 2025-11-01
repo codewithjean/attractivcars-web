@@ -80,18 +80,18 @@ export function CarCard({
             <span>{passengers} places</span>
           </div>
           <div className="w-1 h-1 bg-gray-400 rounded-full" />
-          <span className="capitalize">{transmission === 'Automatic' ? 'Automatique' : transmission === 'CVT' ? 'CVT' : transmission}</span>
+          <span className="capitalize">{transmission === 'Automatic' ? 'Auto' : transmission === 'CVT' ? 'CVT' : transmission}</span>
           <div className="w-1 h-1 bg-gray-400 rounded-full" />
           <span className="capitalize">{fuel === 'Gasoline' ? 'Essence' : fuel === 'Diesel' ? 'Diesel' : fuel === 'Electric' ? 'Électrique' : fuel}</span>
         </div>
 
         {/* Pricing section */}
         <div className="space-y-2">
-          <div className="flex items-baseline gap-2">
+          <div className="flex items-baseline gap-2 whitespace-nowrap">
             <span className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
               {price.toLocaleString()} FCFA
             </span>
-            <span className="text-sm text-gray-600 dark:text-gray-400">/jour</span>
+            <span className="text-sm text-gray-600 dark:text-gray-400 flex-shrink-0">/jour</span>
           </div>
           
           {/* 2+ days pricing */}
@@ -100,7 +100,7 @@ export function CarCard({
               <Calendar className="h-3 w-3 text-green-600 dark:text-green-400" />
               <span className="text-xs font-medium text-green-700 dark:text-green-300">2+ jours</span>
             </div>
-            <span className="text-sm font-bold text-green-700 dark:text-green-300">
+            <span className="text-sm font-bold text-green-700 dark:text-green-300 whitespace-nowrap">
               {price2Plus.toLocaleString()} FCFA
             </span>
           </div>
