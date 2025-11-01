@@ -1,25 +1,25 @@
-import { Shield, Clock, DollarSign, Users } from "lucide-react"
+import { Award, Zap, Wrench, Truck } from "lucide-react"
 
 const features = [
   {
-    icon: Shield,
-    title: "Fiable et vérifié",
-    description: "Chaque hôte est vérifié et chaque voiture est assurée pour votre tranquillité d'esprit",
+    icon: Award,
+    title: "L'excellence des voitures américaines",
+    description: "Véhicules importés des États-Unis, puissants, confortables et parfaits pour Abidjan. Classe et performance, sans le prix du luxe.",
   },
   {
-    icon: Clock,
-    title: "Réservation instantanée",
-    description: "Trouvez et réservez la voiture parfaite en quelques minutes, avec des heures de retrait flexibles",
+    icon: Zap,
+    title: "Réservation en ligne simple et rapide",
+    description: "Fini les appels et les attentes. Réservez en moins de 2 minutes. Votre voiture est prête avant même que vous ne sortiez.",
   },
   {
-    icon: DollarSign,
-    title: "Meilleurs prix",
-    description: "Économisez jusqu'à 35% par rapport aux entreprises de location de voitures traditionnelles",
+    icon: Wrench,
+    title: "Des voitures économiques et bien entretenues",
+    description: "Modèles à très faible consommation et durables, inspectés avant chaque location pour garantir sécurité et fiabilité.",
   },
   {
-    icon: Users,
-    title: "Hôtes locaux",
-    description: "Connectez-vous avec des hôtes locaux sympathiques qui connaissent le mieux la région",
+    icon: Truck,
+    title: "Livraison rapide partout à Abidjan en 30 minutes",
+    description: "Aéroport, Cocody, Marcory, Yopougon — on vous livre là où vous êtes. Plus besoin de traverser la ville.",
   },
 ]
 
@@ -28,9 +28,9 @@ export function Features() {
     <section className="bg-secondary py-12 sm:py-16 md:py-20 lg:py-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         <div className="text-center mb-8 sm:mb-12">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">Pourquoi choisir DriveShare ?</h2>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">Pourquoi choisir Attractiv'Cars ?</h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-            La marketplace de covoiturage peer-to-peer qui vous met aux commandes
+            Le confort américain au service de la mobilité ivoirienne. Conduisez mieux, dépensez moins, voyagez plus librement.
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
