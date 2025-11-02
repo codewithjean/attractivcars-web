@@ -7,11 +7,20 @@ import { useState, useEffect, useRef } from "react"
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isAuthenticated, setIsAuthenticated] = useState(false) // TODO: Replace with actual auth state
   const menuRef = useRef<HTMLDivElement>(null)
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen)
   }
+
+  // Check authentication status (in production, this would come from auth context)
+  useEffect(() => {
+    // Check if user is authenticated (e.g., from localStorage, cookie, or auth context)
+    // For now, defaulting to false (not authenticated)
+    const authStatus = false // Replace with actual auth check
+    setIsAuthenticated(authStatus)
+  }, [])
 
   // Close menu when clicking outside
   useEffect(() => {
@@ -79,58 +88,103 @@ export function Header() {
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-purple-600" />
                 
                 <div className="pt-1">
-                  <Link 
-                    href="/trips" 
-                    className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 dark:hover:from-blue-900/20 dark:hover:to-purple-900/20 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Mes voyages
-                  </Link>
-                  <Link 
-                    href="/profile" 
-                    className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 dark:hover:from-blue-900/20 dark:hover:to-purple-900/20 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Profil
-                  </Link>
-                  <Link 
-                    href="/account" 
-                    className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 dark:hover:from-blue-900/20 dark:hover:to-purple-900/20 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Compte
-                  </Link>
-                  <Link 
-                    href="/why-choose" 
-                    className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 dark:hover:from-blue-900/20 dark:hover:to-purple-900/20 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Pourquoi choisir
-                  </Link>
-                  <Link 
-                    href="/contact" 
-                    className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 dark:hover:from-blue-900/20 dark:hover:to-purple-900/20 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Support client
-                  </Link>
-                  <Link 
-                    href="/legal" 
-                    className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 dark:hover:from-blue-900/20 dark:hover:to-purple-900/20 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Légal
-                  </Link>
-                  <hr className="my-2 border-gray-200 dark:border-gray-800" />
-                  <button 
-                    className="block w-full text-left px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-gradient-to-r hover:from-red-50 hover:to-pink-50 dark:hover:from-red-900/20 dark:hover:to-pink-900/20 transition-all duration-200"
-                    onClick={() => {
-                      setIsMenuOpen(false)
-                      // Add logout logic here
-                    }}
-                  >
-                    Se déconnecter
-                  </button>
+                  {isAuthenticated ? (
+                    // Authenticated user menu
+                    <>
+                      <Link 
+                        href="/trips" 
+                        className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 dark:hover:from-blue-900/20 dark:hover:to-purple-900/20 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        Mes voyages
+                      </Link>
+                      <Link 
+                        href="/profile" 
+                        className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 dark:hover:from-blue-900/20 dark:hover:to-purple-900/20 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        Profil
+                      </Link>
+                      <Link 
+                        href="/account" 
+                        className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 dark:hover:from-blue-900/20 dark:hover:to-purple-900/20 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        Compte
+                      </Link>
+                      <Link 
+                        href="/why-choose" 
+                        className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 dark:hover:from-blue-900/20 dark:hover:to-purple-900/20 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        Pourquoi choisir
+                      </Link>
+                      <Link 
+                        href="/contact" 
+                        className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 dark:hover:from-blue-900/20 dark:hover:to-purple-900/20 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        Support client
+                      </Link>
+                      <Link 
+                        href="/legal" 
+                        className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 dark:hover:from-blue-900/20 dark:hover:to-purple-900/20 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        Légal
+                      </Link>
+                      <hr className="my-2 border-gray-200 dark:border-gray-800" />
+                      <button 
+                        className="block w-full text-left px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-gradient-to-r hover:from-red-50 hover:to-pink-50 dark:hover:from-red-900/20 dark:hover:to-pink-900/20 transition-all duration-200"
+                        onClick={() => {
+                          setIsMenuOpen(false)
+                          setIsAuthenticated(false)
+                          // Add logout logic here
+                        }}
+                      >
+                        Se déconnecter
+                      </button>
+                    </>
+                  ) : (
+                    // Non-authenticated user menu
+                    <>
+                      <Link 
+                        href="/login" 
+                        className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 dark:hover:from-blue-900/20 dark:hover:to-purple-900/20 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        Connexion
+                      </Link>
+                      <Link 
+                        href="/signup" 
+                        className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 dark:hover:from-blue-900/20 dark:hover:to-purple-900/20 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        S'inscrire
+                      </Link>
+                      <Link 
+                        href="/why-choose" 
+                        className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 dark:hover:from-blue-900/20 dark:hover:to-purple-900/20 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        Pourquoi choisir
+                      </Link>
+                      <Link 
+                        href="/contact" 
+                        className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 dark:hover:from-blue-900/20 dark:hover:to-purple-900/20 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        Support client
+                      </Link>
+                      <Link 
+                        href="/legal" 
+                        className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 dark:hover:from-blue-900/20 dark:hover:to-purple-900/20 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        Légal
+                      </Link>
+                    </>
+                  )}
                 </div>
               </div>
             )}

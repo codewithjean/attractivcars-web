@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect, useRef } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -43,6 +43,32 @@ export function Checkout({ carId, carData, bookingData }: CheckoutProps) {
   const [paymentMethod, setPaymentMethod] = useState("card")
   const [agreeNotifications, setAgreeNotifications] = useState(false)
   const [agreeAllTerms, setAgreeAllTerms] = useState(false)
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
+
+  // Check authentication status
+  useEffect(() => {
+    const authStatus = false // Replace with actual auth check
+    setIsAuthenticated(authStatus)
+  }, [])
+
+  // Close menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setIsMenuOpen(false)
+      }
+    }
+
+    if (isMenuOpen) {
+      document.addEventListener('mousedown', handleClickOutside)
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [isMenuOpen])
 
   // Default car data if not provided
   const car = carData || {
@@ -101,8 +127,9 @@ export function Checkout({ carId, carData, bookingData }: CheckoutProps) {
             </Link>
             
             {/* Combined Menu and User Icons with Dropdown */}
-            <div className="relative">
+            <div className="relative" ref={menuRef}>
               <Button 
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
                 variant="ghost" 
                 size="default" 
                 className="text-gray-700 hover:bg-gradient-to-r hover:from-blue-500 hover:to-purple-600 hover:text-white transition-all duration-300 rounded-xl sm:rounded-2xl p-3 sm:p-3.5 flex items-center gap-2 sm:gap-2.5 shadow-sm hover:shadow-lg backdrop-blur-sm"
@@ -110,6 +137,114 @@ export function Checkout({ carId, carData, bookingData }: CheckoutProps) {
                 <Menu className="h-6 w-6 sm:h-7 sm:w-7" />
                 <UserCircle className="h-6 w-6 sm:h-7 sm:w-7" />
               </Button>
+              
+              {/* Dropdown Menu */}
+              {isMenuOpen && (
+                <div className="absolute right-0 mt-2 w-52 sm:w-56 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-gray-200/50 py-2 z-50 overflow-hidden">
+                  {/* Gradient accent at top */}
+                  <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-purple-600" />
+                  
+                  <div className="pt-1">
+                    {isAuthenticated ? (
+                      // Authenticated user menu
+                      <>
+                        <Link 
+                          href="/trips" 
+                          className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:text-blue-600 transition-all duration-200"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          Mes voyages
+                        </Link>
+                        <Link 
+                          href="/profile" 
+                          className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:text-blue-600 transition-all duration-200"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          Profil
+                        </Link>
+                        <Link 
+                          href="/account" 
+                          className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:text-blue-600 transition-all duration-200"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          Compte
+                        </Link>
+                        <Link 
+                          href="/why-choose" 
+                          className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:text-blue-600 transition-all duration-200"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          Pourquoi choisir
+                        </Link>
+                        <Link 
+                          href="/contact" 
+                          className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:text-blue-600 transition-all duration-200"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          Support client
+                        </Link>
+                        <Link 
+                          href="/legal" 
+                          className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:text-blue-600 transition-all duration-200"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          Légal
+                        </Link>
+                        <hr className="my-2 border-gray-200" />
+                        <button 
+                          className="block w-full text-left px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-red-600 hover:bg-gradient-to-r hover:from-red-50 hover:to-pink-50 transition-all duration-200"
+                          onClick={() => {
+                            setIsMenuOpen(false)
+                            setIsAuthenticated(false)
+                            // Add logout logic here
+                          }}
+                        >
+                          Se déconnecter
+                        </button>
+                      </>
+                    ) : (
+                      // Non-authenticated user menu
+                      <>
+                        <Link 
+                          href="/login" 
+                          className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:text-blue-600 transition-all duration-200"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          Connexion
+                        </Link>
+                        <Link 
+                          href="/signup" 
+                          className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:text-blue-600 transition-all duration-200"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          S'inscrire
+                        </Link>
+                        <Link 
+                          href="/why-choose" 
+                          className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:text-blue-600 transition-all duration-200"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          Pourquoi choisir
+                        </Link>
+                        <Link 
+                          href="/contact" 
+                          className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:text-blue-600 transition-all duration-200"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          Support client
+                        </Link>
+                        <Link 
+                          href="/legal" 
+                          className="block px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:text-blue-600 transition-all duration-200"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          Légal
+                        </Link>
+                      </>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
