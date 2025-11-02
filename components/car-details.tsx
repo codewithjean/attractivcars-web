@@ -574,7 +574,10 @@ export function CarDetails({ carId }: CarDetailsProps) {
               </div>
               
               {/* Continue Button */}
-              <Button className="bg-purple-600 hover:bg-purple-700 text-white rounded-lg px-4 sm:px-6 text-sm sm:text-base whitespace-nowrap flex-shrink-0">
+              <Button 
+                onClick={handleContinueToCheckout}
+                className="bg-purple-600 hover:bg-purple-700 text-white rounded-lg px-4 sm:px-6 text-sm sm:text-base whitespace-nowrap flex-shrink-0"
+              >
                 Continuer
               </Button>
             </div>

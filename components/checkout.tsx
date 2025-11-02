@@ -22,8 +22,10 @@ import {
   Info,
   CreditCard,
   ArrowLeft,
+  Smartphone,
+  Menu,
+  UserCircle,
 } from "lucide-react"
-import { Header } from "@/components/header"
 
 interface CheckoutProps {
   carId: string
@@ -69,13 +71,56 @@ export function Checkout({ carId, carData, bookingData }: CheckoutProps) {
 
   return (
     <div className="min-h-screen bg-white">
-      <Header />
+      {/* Custom Header for Checkout */}
+      <header className="sticky top-0 z-30 bg-white border-b backdrop-blur-md bg-white/90">
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-50/30 via-transparent to-purple-50/30 opacity-50" />
+        <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+          <div className="flex items-center gap-2 sm:gap-3 lg:gap-4 h-16 sm:h-20">
+            {/* Logo */}
+            <Link 
+              href="/" 
+              className="group flex items-center gap-2 sm:gap-3 font-bold text-lg sm:text-xl lg:text-2xl text-gray-900 hover:text-blue-600 transition-colors duration-300"
+            >
+              <div className="relative p-2 sm:p-2.5 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl sm:rounded-2xl shadow-md group-hover:shadow-xl transition-all duration-300 group-hover:scale-105">
+                <Car className="h-5 w-5 sm:h-6 sm:w-6 lg:h-7 lg:w-7 text-white" />
+              </div>
+              <span className="tracking-tight">DriveShare</span>
+            </Link>
+            
+            <div className="flex-1" />
+            
+            {/* Link to listings */}
+            <Link href="/">
+              <Button 
+                variant="ghost" 
+                size="default" 
+                className="text-gray-700 hover:bg-gradient-to-r hover:from-blue-500 hover:to-purple-600 hover:text-white transition-all duration-300 rounded-xl sm:rounded-2xl px-4 sm:px-6 py-3 sm:py-3.5 text-sm sm:text-base font-medium shadow-sm hover:shadow-lg backdrop-blur-sm"
+              >
+                Retour aux annonces
+              </Button>
+            </Link>
+            
+            {/* Combined Menu and User Icons with Dropdown */}
+            <div className="relative">
+              <Button 
+                variant="ghost" 
+                size="default" 
+                className="text-gray-700 hover:bg-gradient-to-r hover:from-blue-500 hover:to-purple-600 hover:text-white transition-all duration-300 rounded-xl sm:rounded-2xl p-3 sm:p-3.5 flex items-center gap-2 sm:gap-2.5 shadow-sm hover:shadow-lg backdrop-blur-sm"
+              >
+                <Menu className="h-6 w-6 sm:h-7 sm:w-7" />
+                <UserCircle className="h-6 w-6 sm:h-7 sm:w-7" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      </header>
+
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-8">
         <div className="mb-6">
           <Link href={`/cars/${carId}`}>
             <Button variant="ghost" size="sm" className="mb-4">
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Retour
+              Retour au véhicule
             </Button>
           </Link>
           <h1 className="text-3xl sm:text-4xl font-bold text-gray-900">Checkout</h1>
@@ -213,41 +258,46 @@ export function Checkout({ carId, carData, bookingData }: CheckoutProps) {
 
             <Separator />
 
-            {/* Payment Method */}
-            <div>
-              <h2 className="text-xl font-bold text-gray-900 mb-6">Méthode de paiement</h2>
-              <div className="space-y-3">
-                <label className="flex items-center gap-3 p-4 border rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
-                  <input
-                    type="radio"
-                    name="paymentMethod"
-                    value="card"
-                    checked={paymentMethod === "card"}
-                    onChange={(e) => setPaymentMethod(e.target.value)}
-                    className="w-4 h-4 text-purple-600"
-                  />
-                  <CreditCard className="h-5 w-5 text-gray-600" />
-                  <div className="flex-1">
-                    <div className="font-medium text-gray-900">Carte de crédit/débit</div>
+            {/* Payment Method - Only shown when "Payer maintenant" is selected */}
+            {whenToPay === "now" && (
+              <>
+                <div>
+                  <h2 className="text-xl font-bold text-gray-900 mb-6">Méthode de paiement</h2>
+                  <div className="space-y-3">
+                    <label className="flex items-center gap-3 p-4 border rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                      <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="card"
+                        checked={paymentMethod === "card"}
+                        onChange={(e) => setPaymentMethod(e.target.value)}
+                        className="w-4 h-4 text-purple-600"
+                      />
+                      <CreditCard className="h-5 w-5 text-gray-600" />
+                      <div className="flex-1">
+                        <div className="font-medium text-gray-900">Carte de crédit/débit</div>
+                      </div>
+                    </label>
+                    <label className="flex items-center gap-3 p-4 border rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                      <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="mobile"
+                        checked={paymentMethod === "mobile"}
+                        onChange={(e) => setPaymentMethod(e.target.value)}
+                        className="w-4 h-4 text-purple-600"
+                      />
+                      <Smartphone className="h-5 w-5 text-gray-600" />
+                      <div className="flex-1">
+                        <div className="font-medium text-gray-900">Mobile Money</div>
+                      </div>
+                    </label>
                   </div>
-                </label>
-                <label className="flex items-center gap-3 p-4 border rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
-                  <input
-                    type="radio"
-                    name="paymentMethod"
-                    value="mobile"
-                    checked={paymentMethod === "mobile"}
-                    onChange={(e) => setPaymentMethod(e.target.value)}
-                    className="w-4 h-4 text-purple-600"
-                  />
-                  <div className="flex-1">
-                    <div className="font-medium text-gray-900">Mobile Money</div>
-                  </div>
-                </label>
-              </div>
-            </div>
+                </div>
 
-            <Separator />
+                <Separator />
+              </>
+            )}
 
             {/* Agreement Checkboxes */}
             <div className="space-y-4">
