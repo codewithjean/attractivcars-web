@@ -40,10 +40,7 @@ export function Checkout({ carId, carData, bookingData }: CheckoutProps) {
   const [whenToPay, setWhenToPay] = useState("now")
   const [paymentMethod, setPaymentMethod] = useState("card")
   const [agreeNotifications, setAgreeNotifications] = useState(false)
-  const [agreePayTotal, setAgreePayTotal] = useState(false)
-  const [agreeTerms, setAgreeTerms] = useState(false)
-  const [agreeCancellation, setAgreeCancellation] = useState(false)
-  const [agreePrivacy, setAgreePrivacy] = useState(false)
+  const [agreeAllTerms, setAgreeAllTerms] = useState(false)
 
   // Default car data if not provided
   const car = carData || {
@@ -68,7 +65,7 @@ export function Checkout({ carId, carData, bookingData }: CheckoutProps) {
     rentalDays: 3,
   }
 
-  const canProceed = agreeNotifications && agreePayTotal && agreeTerms && agreeCancellation && agreePrivacy
+  const canProceed = agreeNotifications && agreeAllTerms
 
   return (
     <div className="min-h-screen bg-white">
@@ -122,35 +119,35 @@ export function Checkout({ carId, carData, bookingData }: CheckoutProps) {
                   En fournissant un numéro de téléphone, vous consentez à recevoir des messages texte automatisés avec des mises à jour de voyage ou de compte.
                 </p>
 
-                {/* First Name */}
-                <div>
-                  <label className="text-sm font-medium text-gray-700 mb-2 block">Prénom</label>
-                  <Input
-                    type="text"
-                    value={firstName}
-                    onChange={(e) => setFirstName(e.target.value)}
-                    placeholder="Prénom du permis de conduire"
-                    className="w-full"
-                  />
+                {/* Nom and Prénoms - 2x2 layout */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-sm font-medium text-gray-700 mb-2 block">Nom</label>
+                    <Input
+                      type="text"
+                      value={lastName}
+                      onChange={(e) => setLastName(e.target.value)}
+                      placeholder="Nom du permis de conduire"
+                      className="w-full"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium text-gray-700 mb-2 block">Prénoms</label>
+                    <Input
+                      type="text"
+                      value={firstName}
+                      onChange={(e) => setFirstName(e.target.value)}
+                      placeholder="Prénoms du permis de conduire"
+                      className="w-full"
+                    />
+                  </div>
                 </div>
 
-                {/* Last Name */}
-                <div>
-                  <label className="text-sm font-medium text-gray-700 mb-2 block">Nom</label>
-                  <Input
-                    type="text"
-                    value={lastName}
-                    onChange={(e) => setLastName(e.target.value)}
-                    placeholder="Nom du permis de conduire"
-                    className="w-full"
-                  />
-                </div>
-
-                {/* Age */}
+                {/* Age - Full width */}
                 <div>
                   <label className="text-sm font-medium text-gray-700 mb-2 block">Âge</label>
                   <Select value={age} onValueChange={setAge}>
-                    <SelectTrigger className="w-full sm:w-[180px]">
+                    <SelectTrigger className="w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -267,48 +264,23 @@ export function Checkout({ carId, carData, bookingData }: CheckoutProps) {
 
               <div className="flex items-start gap-3">
                 <Checkbox
-                  id="payTotal"
-                  checked={agreePayTotal}
-                  onCheckedChange={setAgreePayTotal}
+                  id="allTerms"
+                  checked={agreeAllTerms}
+                  onCheckedChange={setAgreeAllTerms}
                 />
-                <label htmlFor="payTotal" className="text-sm text-gray-700 cursor-pointer flex-1">
-                  J'accepte de payer le montant total affiché
-                </label>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <Checkbox
-                  id="terms"
-                  checked={agreeTerms}
-                  onCheckedChange={setAgreeTerms}
-                />
-                <label htmlFor="terms" className="text-sm text-gray-700 cursor-pointer flex-1">
-                  J'accepte les <Link href="#" className="text-purple-600 hover:underline">conditions d'utilisation</Link>
-                </label>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <Checkbox
-                  id="cancellation"
-                  checked={agreeCancellation}
-                  onCheckedChange={setAgreeCancellation}
-                />
-                <label htmlFor="cancellation" className="text-sm text-gray-700 cursor-pointer flex-1">
-                  J'accepte la <Link href="#" className="text-purple-600 hover:underline">politique d'annulation</Link>
-                </label>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <Checkbox
-                  id="privacy"
-                  checked={agreePrivacy}
-                  onCheckedChange={setAgreePrivacy}
-                />
-                <label htmlFor="privacy" className="text-sm text-gray-700 cursor-pointer flex-1">
-                  Je reconnais la <Link href="#" className="text-purple-600 hover:underline">politique de confidentialité</Link>
+                <label htmlFor="allTerms" className="text-sm text-gray-700 cursor-pointer flex-1">
+                  J'accepte de payer le montant total affiché, j'accepte les <Link href="#" className="text-purple-600 hover:underline">conditions d'utilisation</Link>, j'accepte la <Link href="#" className="text-purple-600 hover:underline">politique d'annulation</Link> et je reconnais la <Link href="#" className="text-purple-600 hover:underline">politique de confidentialité</Link>
                 </label>
               </div>
             </div>
+
+            {/* Book Button - Moved here */}
+            <Button
+              className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-6 rounded-lg text-base"
+              disabled={!canProceed}
+            >
+              Réserver maintenant
+            </Button>
           </div>
 
           {/* Right Column - Trip Summary */}
@@ -382,14 +354,6 @@ export function Checkout({ carId, carData, bookingData }: CheckoutProps) {
                   Code promo
                 </Link>
               </div>
-
-              {/* Book Button */}
-              <Button
-                className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-6 rounded-lg text-base"
-                disabled={!canProceed}
-              >
-                Réserver maintenant
-              </Button>
             </div>
           </div>
         </div>
