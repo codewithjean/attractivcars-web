@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { Switch } from "@/components/ui/switch"
@@ -194,6 +195,7 @@ interface CarDetailsProps {
 }
 
 export function CarDetails({ carId }: CarDetailsProps) {
+  const router = useRouter()
   const car = getCarData(carId)
   const [selectedImage, setSelectedImage] = useState(0)
   const [isFavorite, setIsFavorite] = useState(false)
@@ -267,6 +269,55 @@ export function CarDetails({ carId }: CarDetailsProps) {
   
   const total = baseTotal + deliveryFee + pickupFee + chauffeurTotal
   const savings = (car.originalPrice - car.currentPrice) * rentalDays
+  
+  // Calculate taxes (15% for example)
+  const taxes = Math.round(total * 0.15)
+  const finalTotal = total + taxes
+
+  // Format dates for display
+  const formatDateDisplay = (dateString: string) => {
+    const date = new Date(dateString)
+    const days = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam']
+    const months = ['jan', 'fév', 'mar', 'avr', 'mai', 'jun', 'jul', 'aoû', 'sep', 'oct', 'nov', 'déc']
+    return `${days[date.getDay()]}, ${date.getDate()} ${months[date.getMonth()]}`
+  }
+
+  const handleContinueToCheckout = () => {
+    const bookingData = {
+      startDate: formatDateDisplay(tripStartDate),
+      startTime: tripStartTime,
+      endDate: formatDateDisplay(tripEndDate),
+      endTime: tripEndTime,
+      location: pickupLocation,
+      returnLocation: isReturnSameAsPickup ? pickupLocation : returnLocation,
+      zone,
+      option,
+      pickupDelivery,
+      returnPickup,
+      rentalDays,
+      pricePerDay,
+      baseTotal,
+      chauffeurTotal,
+      deliveryFee,
+      pickupFee,
+      subtotal: total,
+      taxes,
+      total: finalTotal,
+    }
+    
+    const carDataToPass = {
+      name: car.name,
+      year: car.year,
+      rating: car.rating,
+      trips: car.trips || car.totalRatings || 0,
+      image: car.image || car.images?.[0],
+      location: car.location,
+    }
+    
+    const bookingParam = encodeURIComponent(JSON.stringify(bookingData))
+    const carParam = encodeURIComponent(JSON.stringify(carDataToPass))
+    router.push(`/checkout/${carId}?booking=${bookingParam}&car=${carParam}`)
+  }
 
   const displayedImages = car.images.slice(0, 3)
   const [isGalleryFrameOpen, setIsGalleryFrameOpen] = useState(false)
@@ -1276,7 +1327,10 @@ export function CarDetails({ carId }: CarDetailsProps) {
               </div>
 
               {/* Continue Button */}
-              <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white text-sm sm:text-base font-semibold py-4 sm:py-6 rounded-lg sm:rounded-xl">
+              <Button 
+                onClick={handleContinueToCheckout}
+                className="w-full bg-purple-600 hover:bg-purple-700 text-white text-sm sm:text-base font-semibold py-4 sm:py-6 rounded-lg sm:rounded-xl"
+              >
                 Continuer
               </Button>
 
