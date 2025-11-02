@@ -258,7 +258,14 @@ export function CarDetails({ carId }: CarDetailsProps) {
   const baseTotal = pricePerDay * rentalDays
   const deliveryFee = pickupDelivery ? 5000 : 0
   const pickupFee = returnPickup ? 5000 : 0
-  const total = baseTotal + deliveryFee + pickupFee
+  
+  // Calculate chauffeur fee
+  const chauffeurPricePerDay = option === "avec-chauffeur" 
+    ? (zone === "abidjan" ? 10000 : 15000)
+    : 0
+  const chauffeurTotal = chauffeurPricePerDay * rentalDays
+  
+  const total = baseTotal + deliveryFee + pickupFee + chauffeurTotal
   const savings = (car.originalPrice - car.currentPrice) * rentalDays
 
   const displayedImages = car.images.slice(0, 3)
@@ -1226,22 +1233,30 @@ export function CarDetails({ carId }: CarDetailsProps) {
                       {baseTotal.toLocaleString()} FCFA
                     </span>
                   </div>
-                  {pickupDelivery && (
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-gray-600">Lieu de prise (livraison)</span>
-                      <span className="text-sm font-medium text-gray-900">
-                        5,000 FCFA
-                      </span>
-                    </div>
-                  )}
-                  {returnPickup && (
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-gray-600">Lieu de retour (récupération)</span>
-                      <span className="text-sm font-medium text-gray-900">
-                        5,000 FCFA
-                      </span>
-                    </div>
-                  )}
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-600">
+                      Chauffeur ({zone === "abidjan" ? "10,000" : "15,000"} FCFA/jour)
+                    </span>
+                    <span className="text-sm font-medium text-gray-900">
+                      {chauffeurTotal.toLocaleString()} FCFA
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-600">
+                      Lieu de prise {pickupDelivery ? "(livraison)" : "(Agence)"}
+                    </span>
+                    <span className="text-sm font-medium text-gray-900">
+                      {pickupDelivery ? "5,000" : "0"} FCFA
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-600">
+                      Lieu de retour {returnPickup ? "(récupération)" : "(Agence)"}
+                    </span>
+                    <span className="text-sm font-medium text-gray-900">
+                      {returnPickup ? "5,000" : "0"} FCFA
+                    </span>
+                  </div>
                   <Separator />
                   <div className="flex items-center justify-between">
                     <span className="text-base font-semibold text-gray-900">Total</span>
